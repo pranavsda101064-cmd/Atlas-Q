@@ -193,3 +193,10 @@ class SyncResponse(BaseModel):
     counts: dict[str, int]
     warnings: list[str]
 
+
+class ReportSummaryOut(BaseModel):
+    generated_at: str
+    summary: dict[str, int]
+    limitations: list[str]
+    evidence_digest: str
+

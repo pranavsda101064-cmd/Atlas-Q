@@ -6,7 +6,7 @@ ATLAS-Q is a modular, local-first platform for preparing, quantizing, deploying,
 
 The first target workload is railway inspection: train a YOLOv8n detector, export it to ONNX, generate calibration datasets, compile it for Modalix, run inference on the DevKit, and compare accuracy, latency, throughput, and power against a desktop reference.
 
-> **Current status:** M4 local implementation complete. The repository now includes a repeatable desktop benchmark harness (ONNX Runtime and PyTorch), a versioned result-bundle schema with enforced provenance, idempotent workspace sync, result import, and real dashboard pages for models, calibration, quantization, compilation, benchmarks, and experiments. No SiMa compile, MPK, or hardware measurement has been produced. Next: M5 reports, runbooks, and final verification. This README is the project source of truth and will be updated as milestones complete.
+> **Current status:** M5 local implementation complete. The repository includes a repeatable desktop benchmark harness (ONNX Runtime and PyTorch), a versioned result-bundle schema with enforced provenance, idempotent workspace sync, result import, evidence-preserving report exports (JSON, CSV, Markdown, HTML), operator runbooks, and real dashboard pages for models, calibration, quantization, compilation, benchmarks, experiments, and reports. No SiMa compile, MPK, or hardware measurement has been produced. Next: run the handoff on SiMa hardware and import attested results. This README is the project source of truth and will be updated as milestones complete.
 
 ---
 
@@ -600,6 +600,23 @@ python scripts/benchmarks/import_result.py artifacts/results/sima/benchmark_bund
 python scripts/benchmarks/sync_workspace.py
 ```
 
+### 9.6 Reports
+
+Reports are a view over imported evidence, never a new source of truth. One payload is rendered four ways:
+
+```powershell
+python scripts/reports/export_report.py --format markdown --format json --format csv --format html
+# writes artifacts/reports/latest/atlasq_report.{md,json,csv,html}
+```
+
+or via the API: `GET /api/reports/summary` and `GET /api/reports/export?format=...`. Every export repeats:
+
+- Each run's provenance, device, runtime, model SHA256, and bundle SHA256.
+- A limitations section that explicitly states when no `measured_hardware` run exists, when results are desktop-only, when no MPK is recorded, and when a compile record is mock/unavailable.
+- An `X-Atlasq-Evidence-Digest` header: a stable SHA256 over the canonical bundles included, so two exports of the same data can be compared.
+
+Runs are ordered strongest evidence first (`measured_hardware` before `measured_desktop` before `simulated`/`mock`). A report can therefore only ever be as strong as the weakest claim it carries, and it says so in every format.
+
 ---
 
 ## 10. Repository Layout
@@ -636,6 +653,7 @@ Atlas-Q/
 │   ├── hardware/
 │   ├── jobs/
 │   ├── ml/
+│   ├── reports/
 │   ├── sima/
 │   ├── config.py
 │   ├── paths.py
@@ -646,7 +664,9 @@ Atlas-Q/
 │   ├── quantization/{make_experiment_configs,inspect_onnx}.py
 │   ├── training/{train_faultseg,evaluate,export_onnx,verify_onnx,evaluate_onnx}.py
 │   ├── sima/{00_audit_devkit,10_setup_palette,20_compile_int8,30_benchmark_board,40_collect_results}.py
-│   └── benchmarks/{run_desktop_benchmark,import_result,sync_workspace}.py
+│   ├── benchmarks/{run_desktop_benchmark,import_result,sync_workspace}.py
+│   └── reports/export_report.py
+├── docs/{SIMA_HANDOFF_RUNBOOK,OPERATIONS_RUNBOOK}.md
 ├── configs/quantization/        # generated commit-able request configs
 ├── tests/
 ├── data/                        # gitignored
@@ -770,6 +790,7 @@ make sima-collect     # collect handoff records
 make benchmark-desktop # run and register a desktop ONNX Runtime benchmark
 make benchmark-import BUNDLE=artifacts/results/sima/benchmark_bundle.json
 make sync             # sync manifests and result bundles into SQLite
+make report           # export Markdown, JSON, CSV, and HTML reports
 ```
 
 On Windows without `make`, run the scripts directly:
@@ -790,6 +811,7 @@ python scripts/sima/40_collect_results.py
 python scripts/benchmarks/run_desktop_benchmark.py --model artifacts/models/faultseg_yolov8n.onnx --runtime onnxruntime --device cpu --iterations 100 --register
 python scripts/benchmarks/import_result.py artifacts/results/sima/benchmark_bundle.json
 python scripts/benchmarks/sync_workspace.py
+python scripts/reports/export_report.py --format markdown --format json --format csv --format html
 ```
 
 ---
@@ -797,6 +819,8 @@ python scripts/benchmarks/sync_workspace.py
 ## 13. SiMa Handoff Workflow
 
 The user owns the SiMa build host and DevKit. ATLAS-Q does not receive credentials or modify the board remotely.
+
+The operator checklists live in [`docs/SIMA_HANDOFF_RUNBOOK.md`](docs/SIMA_HANDOFF_RUNBOOK.md) (hardware handoff) and [`docs/OPERATIONS_RUNBOOK.md`](docs/OPERATIONS_RUNBOOK.md) (local setup, sync, import, reports, troubleshooting). The summary below is the short version.
 
 ### 13.1 Clone
 
@@ -942,7 +966,7 @@ ATLASQ_SIMA_DEVKIT_HOST=
 8. **Deployment:** artifact staging and device readiness.
 9. **Benchmarks:** bundle import, latency, throughput, memory, power provenance (implemented).
 10. **Experiments:** side-by-side comparison of latest evidence (implemented).
-11. **Reports:** export and share results.
+11. **Reports:** export and share results (implemented).
 12. **Hardware:** adapters, device inventory, connection status, audit output (implemented).
 13. **Settings:** paths, versions, safety switches.
 
@@ -970,6 +994,9 @@ GET    /api/compilation/inspection
 GET    /api/benchmarks/runs
 GET    /api/benchmarks/runs/{run_id}
 GET    /api/experiments
+GET    /api/reports/summary
+GET    /api/reports/export?format=markdown|json|csv|html
+GET    /api/reports/formats
 POST   /api/results/import
 GET    /api/jobs
 GET    /api/jobs/{id}
@@ -987,7 +1014,6 @@ POST   /api/export/onnx
 POST   /api/calibration/sets
 POST   /api/quantization/runs
 POST   /api/compilation/runs
-GET    /api/reports
 ```
 
 Final routes will be documented in OpenAPI and may evolve.
@@ -1172,7 +1198,7 @@ ATLAS-Q is a local development tool, but it handles sensitive infrastructure and
 | M2 | FaultSeg download/validation, YOLOv8n training, evaluation, ONNX export/parity | Complete |
 | M3 | Calibration sets, quantization configs, ONNX inspection, SiMa handoff scripts, mock compile | Complete (local) |
 | M4 | Desktop benchmarks, result import, comparison UI, provenance enforcement | Complete (local) |
-| M5 | Reports, runbooks, tests, final verification, git push | Pending |
+| M5 | Reports, runbooks, tests, final verification, git push | Complete (local) |
 
 ### M0 completion notes
 
@@ -1234,18 +1260,43 @@ ATLAS-Q is a local development tool, but it handles sensitive infrastructure and
 - Local suite: 67 tests pass; Ruff passes; dashboard production build passes.
 - No SiMa compile, MPK, or hardware benchmark has been claimed. ONNX Runtime on this workstation exposes only CPU and Azure providers; PyTorch CUDA remains available.
 
+### M5 completion notes
+
+- Added `src/atlasq/reports` with one evidence payload rendered as JSON, CSV, Markdown, and HTML.
+- Every renderer repeats provenance, device, runtime, model SHA256, bundle SHA256, and the limitations that apply; a report with no hardware run says so explicitly in all four formats.
+- Added a limitations builder that names missing hardware evidence, desktop-only runs, missing MPKs, and mock/unavailable compile records.
+- Added a stable evidence digest over the canonical bundles in a report, surfaced as `X-Atlasq-Evidence-Digest` on exports.
+- Added `GET /api/reports/summary`, `GET /api/reports/export?format=...`, and `GET /api/reports/formats`; exports are also written to `artifacts/reports/`.
+- Added `scripts/reports/export_report.py` and `make report`.
+- Added the Reports dashboard page with export cards, evidence digest, and the current limitation list.
+- Added `docs/SIMA_HANDOFF_RUNBOOK.md` (audit → setup → compile → benchmark → import → report, with checklists and failure modes) and `docs/OPERATIONS_RUNBOOK.md` (environment, migrations, sync, benchmarks, imports, reports, git hygiene, troubleshooting).
+- Pinned `http.version=HTTP/1.1` locally after an HTTP/2 push stalled; pushes now complete.
+- Local suite: 81 tests pass; Ruff passes; dashboard production build passes (299 kB JS).
+- No SiMa compile, MPK, or hardware benchmark has been claimed.
+
 ---
 
 ## 21. What Happens Next
 
 ### Immediate next step
 
-Start **M5 Reports, Runbooks, and Final Verification**:
+Run the handoff on real hardware, following [`docs/SIMA_HANDOFF_RUNBOOK.md`](docs/SIMA_HANDOFF_RUNBOOK.md):
 
-1. Add report exports (JSON, CSV, Markdown, HTML) that carry provenance and limitations.
-2. Write handoff and operations runbooks for the SiMa host.
-3. Extend tests to cover exports and the remaining dashboard surfaces.
-4. Run the full verification gate and push the final branch state.
+1. Clone on the SiMa build host and run the read-only audit.
+2. Confirm SDK/compiler/runtime versions and record them.
+3. Compile INT8 A/B/C with the verified command; perform the BF16 check if supported.
+4. Deploy and run Modalix benchmarks.
+5. Build an attested `atlasq.result_bundle/v1`, import it, and generate reports.
+6. Compare A/B/C and desktop-vs-hardware in **Experiments**, then export and share.
+
+### Known gaps (deliberately unclaimed)
+
+1. No SiMa compile, MPK, or hardware measurement exists.
+2. Desktop benchmarks are model-only; pipeline stages (decode, preprocess, postprocess) are not yet measured.
+3. Accuracy is not evaluated on Modalix and is not attached to benchmark bundles.
+4. Power and energy remain `unavailable` everywhere; no telemetry source has been read.
+5. Deployment (MPK staging onto the DevKit) has no verified, documented procedure yet.
+6. Report exports always describe the whole local database; per-experiment filtering is not implemented.
 
 ### After local build
 
@@ -1279,6 +1330,7 @@ The user clones the repository onto the SiMa build host and runs the read-only a
 | Code license | TBD | Yes |
 | Desktop benchmark scope | Model-only (harness) ; pipeline stages planned | No |
 | Result bundle schema | `atlasq.result_bundle/v1`, canonical SHA256 dedupe | Yes, on schema-breaking changes |
+| Report schema | `atlasq.report/v1`, generated from the DB at export time | Yes, if per-experiment filtering or archival snapshots are required |
 
 ---
 
@@ -1319,4 +1371,4 @@ The user clones the repository onto the SiMa build host and runs the read-only a
 
 ## Status Summary
 
-ATLAS-Q now has a working M1 foundation, a measured M2 desktop baseline, a locally complete M3 handoff package, and a locally complete M4 evidence pipeline: prepared FaultSeg data, a trained YOLOv8n checkpoint, verified ONNX export, calibration sets A/B/C with NHWC tensors, quantization request configs, ONNX inspection, safe SiMa audit/compile/benchmark wrappers, a repeatable desktop benchmark harness, a versioned result-bundle schema with enforced provenance, idempotent workspace sync, result import, and dashboard pages for models, calibration, quantization, compilation, benchmarks, and experiments. The next concrete deliverable is M5 reporting, runbooks, and final verification. No SiMa performance claims will be made until real measurements are imported from the target hardware.
+ATLAS-Q now has a working M1 foundation, a measured M2 desktop baseline, a locally complete M3 handoff package, a locally complete M4 evidence pipeline, and a locally complete M5 reporting layer: prepared FaultSeg data, a trained YOLOv8n checkpoint, verified ONNX export, calibration sets A/B/C with NHWC tensors, quantization request configs, ONNX inspection, safe SiMa audit/compile/benchmark wrappers, a repeatable desktop benchmark harness, a versioned result-bundle schema with enforced provenance, idempotent workspace sync, result import, evidence-preserving reports in four formats, operator runbooks, and dashboard pages for models, calibration, quantization, compilation, benchmarks, experiments, and reports. The next concrete deliverable is a real SiMa handoff: audit the host, compile INT8 A/B/C, benchmark on Modalix, and import attested results. No SiMa performance claims will be made until those measurements exist.

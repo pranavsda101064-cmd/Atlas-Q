@@ -13,6 +13,7 @@ import type {
   ModelArtifact,
   QuantizationRun,
   ResultImportResponse,
+  ReportSummary,
   SyncReport,
   SystemInfo,
 } from "./types";
@@ -66,6 +67,10 @@ export const api = {
     }),
   syncWorkspace: () =>
     request<SyncReport>("/api/system/sync", { method: "POST" }),
+
+  reportSummary: () => request<ReportSummary>("/api/reports/summary"),
+  reportExportUrl: (format: string) =>
+    `${API_BASE}/api/reports/export?format=${encodeURIComponent(format)}`,
 
   jobs: (limit = 25) => request<Job[]>(`/api/jobs?limit=${limit}`),
   job: (id: string) => request<Job>(`/api/jobs/${id}`),

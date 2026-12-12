@@ -1,4 +1,4 @@
-.PHONY: install serve test lint format web build-web data train eval export verify-onnx eval-onnx calibration quant-configs inspect-onnx sima-audit sima-setup sima-compile-dry sima-mock sima-collect benchmark-desktop benchmark-import sync
+.PHONY: install serve test lint format web build-web data train eval export verify-onnx eval-onnx calibration quant-configs inspect-onnx sima-audit sima-setup sima-compile-dry sima-mock sima-collect benchmark-desktop benchmark-import sync report
 
 install:
 	python -m pip install -e ".[dev]"
@@ -71,3 +71,6 @@ benchmark-import:
 
 sync:
 	python scripts/benchmarks/sync_workspace.py
+
+report:
+	python scripts/reports/export_report.py --format markdown --format json --format csv --format html

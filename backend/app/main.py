@@ -22,6 +22,7 @@ from backend.app.api import (
     jobs,
     models,
     quantization,
+    reports,
     system,
 )
 
@@ -80,6 +81,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(quantization.router)
     app.include_router(compilation.router)
     app.include_router(benchmarks.router)
+    app.include_router(reports.router)
     app.include_router(jobs.router)
 
     @app.get("/")

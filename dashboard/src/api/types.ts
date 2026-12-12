@@ -265,3 +265,17 @@ export interface SyncReport {
   error?: string;
 }
 
+export interface ReportSummary {
+  generated_at: string;
+  summary: {
+    runs: number;
+    measured_hardware: number;
+    measured_desktop: number;
+    experiments: number;
+    compile_records: number;
+    mpk_artifacts: number;
+  };
+  limitations: string[];
+  evidence_digest: string;
+}
+

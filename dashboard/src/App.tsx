@@ -11,6 +11,7 @@ import Hardware from "./pages/Hardware";
 import Models from "./pages/Models";
 import Overview from "./pages/Overview";
 import Quantization from "./pages/Quantization";
+import Reports from "./pages/Reports";
 
 export default function App() {
   return (
@@ -54,21 +55,7 @@ export default function App() {
         />
         <Route path="benchmarks" element={<Benchmarks />} />
         <Route path="experiments" element={<Experiments />} />
-        <Route
-          path="reports"
-          element={
-            <PlaceholderPage
-              title="Reports"
-              description="Export experiment evidence as JSON, CSV, Markdown, and HTML with limitations attached."
-              items={[
-                "JSON result bundle",
-                "CSV metric export",
-                "Markdown and HTML reports",
-                "Explicit unavailable/unsupported sections",
-              ]}
-            />
-          }
-        />
+        <Route path="reports" element={<Reports />} />
         <Route path="hardware" element={<Hardware />} />
         <Route
           path="settings"
