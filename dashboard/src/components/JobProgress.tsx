@@ -3,19 +3,19 @@ import clsx from "clsx";
 import type { Job } from "../api/types";
 
 const statusStyles: Record<string, string> = {
-  queued: "border-slate-500/40 bg-slate-500/10 text-slate-300",
-  running: "border-sky-400/30 bg-sky-400/10 text-sky-300",
-  succeeded: "border-emerald-400/30 bg-emerald-400/10 text-emerald-300",
-  failed: "border-rose-400/30 bg-rose-400/10 text-rose-300",
-  cancelled: "border-amber-400/30 bg-amber-400/10 text-amber-300",
-  interrupted: "border-violet-400/30 bg-violet-400/10 text-violet-300",
+  queued: "border-atlas-line-strong text-atlas-muted",
+  running: "border-atlas-info/30 text-atlas-info",
+  succeeded: "border-atlas-ok/30 text-atlas-ok",
+  failed: "border-atlas-stop/30 text-atlas-stop",
+  cancelled: "border-atlas-warn/30 text-atlas-warn",
+  interrupted: "border-atlas-mock/30 text-atlas-mock",
 };
 
 export function JobStatus({ status }: { status: string }) {
   return (
     <span
       className={clsx(
-        "inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide",
+        "inline-flex shrink-0 items-center rounded border px-1.5 py-0.5 label",
         statusStyles[status] ?? statusStyles.queued,
       )}
     >
@@ -26,19 +26,19 @@ export function JobStatus({ status }: { status: string }) {
 
 export function JobProgress({ job }: { job: Job }) {
   return (
-    <div className="min-w-[9rem]">
-      <div className="mb-1 flex items-center justify-between gap-3 text-xs text-slate-400">
+    <div className="min-w-[8rem]">
+      <div className="mb-1 flex items-center justify-between gap-3 text-2xs text-atlas-muted">
         <span className="truncate">{job.stage}</span>
-        <span className="mono">{job.progress}%</span>
+        <span className="num">{job.progress}%</span>
       </div>
-      <div className="h-1.5 overflow-hidden rounded-full bg-atlas-line">
+      <div className="h-1 overflow-hidden rounded-full bg-atlas-line">
         <div
           className={clsx(
             "h-full rounded-full transition-all",
             job.status === "failed"
-              ? "bg-rose-400"
+              ? "bg-atlas-stop"
               : job.status === "succeeded"
-                ? "bg-emerald-400"
+                ? "bg-atlas-ok"
                 : "bg-atlas-accent",
           )}
           style={{ width: `${Math.max(2, job.progress)}%` }}

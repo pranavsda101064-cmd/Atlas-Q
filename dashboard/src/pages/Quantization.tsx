@@ -48,14 +48,14 @@ export default function Quantization() {
         />
       </div>
 
-      <div className="mt-6 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-200">
+      <div className="mt-6 rounded-card border border-atlas-warn/30 bg-atlas-warn/5 px-4 py-3 text-[13px] text-atlas-warn">
         These are request manifests only. No SiMa compile, MPK, or hardware benchmark exists for
-        them yet. <Link to="/compilation" className="underline decoration-amber-300/50">Review compilation</Link>{" "}
-        or <Link to="/benchmarks" className="underline decoration-amber-300/50">import hardware results</Link>.
+        them yet. <Link to="/compilation" className="underline decoration-atlas-warn/40">Review compilation</Link>{" "}
+        or <Link to="/benchmarks" className="underline decoration-atlas-warn/40">import hardware results</Link>.
       </div>
 
       {runs.isError ? (
-        <div className="mt-6 rounded-xl border border-rose-400/30 bg-rose-400/10 px-4 py-3 text-sm text-rose-200">
+        <div className="mt-6 rounded-card border border-atlas-stop/30 bg-atlas-stop/5 px-4 py-3 text-[13px] text-atlas-stop">
           Unable to load quantization configs. Is the backend running?
         </div>
       ) : null}
@@ -79,28 +79,28 @@ export default function Quantization() {
                   <div>
                     <div className="flex items-center gap-2">
                       <h2 className="text-base font-semibold text-white">{run.name}</h2>
-                      <span className="rounded-full border border-atlas-line bg-atlas-ink/50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+                      <span className="rounded border border-atlas-line bg-atlas-raised px-2 py-0.5 text-[10px] font-semibold uppercase tracking-label text-atlas-muted">
                         {run.precision}
                       </span>
                     </div>
-                    <p className="mt-1 text-xs text-slate-500">{run.target}</p>
+                    <p className="mt-1 text-2xs text-atlas-faint">{run.target}</p>
                   </div>
                   <ProvenanceBadge value={run.provenance} />
                 </div>
 
                 <div className="mt-4 flex flex-wrap gap-2 text-[11px]">
-                  <span className="rounded-full border border-slate-500/40 bg-slate-500/10 px-2.5 py-1 text-slate-400">
+                  <span className="rounded border border-atlas-line-strong bg-atlas-raised px-2.5 py-1 text-atlas-muted">
                     status: {run.status}
                   </span>
-                  <span className="rounded-full border border-atlas-line bg-atlas-ink/50 px-2.5 py-1 text-slate-400">
+                  <span className="rounded border border-atlas-line bg-atlas-raised px-2.5 py-1 text-atlas-muted">
                     method: {asString(run.method, "pending")}
                   </span>
                 </div>
 
-                <dl className="mt-5 grid gap-3 text-xs sm:grid-cols-2">
+                <dl className="mt-5 grid gap-3 text-2xs sm:grid-cols-2">
                   <div>
-                    <dt className="text-slate-500">Calibration set</dt>
-                    <dd className="mt-1 text-slate-300">
+                    <dt className="text-atlas-faint">Calibration set</dt>
+                    <dd className="mt-1 text-atlas-fg">
                       {run.calibration_set ?? "n/a"}
                       {calibrationSet
                         ? ` · ${calibrationSet.image_count} images / ${calibrationSet.defect_boxes} defects`
@@ -108,34 +108,34 @@ export default function Quantization() {
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-slate-500">Layout</dt>
-                    <dd className="mt-1 text-slate-300">
+                    <dt className="text-atlas-faint">Layout</dt>
+                    <dd className="mt-1 text-atlas-fg">
                       {calibrationSet
                         ? `${calibrationSet.layout} ${calibrationSet.tensor_shape.join(" x ")}`
                         : "n/a"}
                     </dd>
                   </div>
                   <div className="sm:col-span-2">
-                    <dt className="text-slate-500">Config</dt>
-                    <dd className="mono mt-1 break-all text-slate-400">{run.config_path}</dd>
+                    <dt className="text-atlas-faint">Config</dt>
+                    <dd className="mono mt-1 break-all text-atlas-muted">{run.config_path}</dd>
                   </div>
                   <div className="sm:col-span-2">
-                    <dt className="text-slate-500">Config SHA256</dt>
-                    <dd className="mono mt-1 break-all text-slate-400">
+                    <dt className="text-atlas-faint">Config SHA256</dt>
+                    <dd className="mono mt-1 break-all text-atlas-muted">
                       {shortHash(run.config_sha256, 24)}
                     </dd>
                   </div>
                 </dl>
 
                 <div className="mt-5 flex items-center justify-between border-t border-atlas-line pt-4">
-                  <span className="text-xs text-slate-500">
+                  <span className="text-2xs text-atlas-faint">
                     {calibrationSet?.tensor_sha256
                       ? `tensor ${shortHash(calibrationSet.tensor_sha256, 10)}`
                       : "tensor hash unavailable"}
                   </span>
                   <Link
                     to="/compilation"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-atlas-accent hover:text-cyan-200"
+                    className="inline-flex items-center gap-1.5 text-2xs font-semibold text-atlas-accent hover:text-atlas-fg"
                   >
                     Compile handoff <ArrowRight size={13} />
                   </Link>

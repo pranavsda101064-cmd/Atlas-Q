@@ -55,13 +55,13 @@ export default function Datasets() {
 
       <div className="grid gap-6 xl:grid-cols-[1fr_1.35fr]">
         <form onSubmit={submit} className="card p-5">
-          <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-slate-200">
+          <div className="mb-4 flex items-center gap-2 text-[13px] font-semibold text-atlas-fg">
             <Plus size={16} className="text-atlas-accent" />
             Register dataset
           </div>
           <div className="space-y-4">
             <label className="block">
-              <span className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-slate-500">
+              <span className="mb-1.5 block label text-atlas-faint">
                 Name
               </span>
               <input
@@ -69,22 +69,22 @@ export default function Datasets() {
                 value={form.name}
                 onChange={(event) => setForm({ ...form, name: event.target.value })}
                 placeholder="faultseg"
-                className="w-full rounded-xl border border-atlas-line bg-atlas-ink/60 px-3.5 py-2.5 text-sm text-slate-200 outline-none transition placeholder:text-slate-600 focus:border-atlas-accent/60"
+                className="w-full rounded-card border border-atlas-line bg-atlas-ink px-3.5 py-2.5 text-[13px] text-atlas-fg outline-none transition placeholder:text-atlas-faint focus:border-atlas-accent/60"
               />
             </label>
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block">
-                <span className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-slate-500">
+                <span className="mb-1.5 block label text-atlas-faint">
                   Version
                 </span>
                 <input
                   value={form.version}
                   onChange={(event) => setForm({ ...form, version: event.target.value })}
-                  className="w-full rounded-xl border border-atlas-line bg-atlas-ink/60 px-3.5 py-2.5 text-sm text-slate-200 outline-none focus:border-atlas-accent/60"
+                  className="w-full rounded-card border border-atlas-line bg-atlas-ink px-3.5 py-2.5 text-[13px] text-atlas-fg outline-none focus:border-atlas-accent/60"
                 />
               </label>
               <label className="block">
-                <span className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-slate-500">
+                <span className="mb-1.5 block label text-atlas-faint">
                   Images
                 </span>
                 <input
@@ -92,54 +92,54 @@ export default function Datasets() {
                   min={0}
                   value={form.image_count}
                   onChange={(event) => setForm({ ...form, image_count: event.target.value })}
-                  className="w-full rounded-xl border border-atlas-line bg-atlas-ink/60 px-3.5 py-2.5 text-sm text-slate-200 outline-none focus:border-atlas-accent/60"
+                  className="w-full rounded-card border border-atlas-line bg-atlas-ink px-3.5 py-2.5 text-[13px] text-atlas-fg outline-none focus:border-atlas-accent/60"
                 />
               </label>
             </div>
             <label className="block">
-              <span className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-slate-500">
+              <span className="mb-1.5 block label text-atlas-faint">
                 Source URI
               </span>
               <input
                 value={form.source_uri}
                 onChange={(event) => setForm({ ...form, source_uri: event.target.value })}
                 placeholder="https://zenodo.org/records/13162335"
-                className="w-full rounded-xl border border-atlas-line bg-atlas-ink/60 px-3.5 py-2.5 text-sm text-slate-200 outline-none placeholder:text-slate-600 focus:border-atlas-accent/60"
+                className="w-full rounded-card border border-atlas-line bg-atlas-ink px-3.5 py-2.5 text-[13px] text-atlas-fg outline-none placeholder:text-atlas-faint focus:border-atlas-accent/60"
               />
             </label>
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block">
-                <span className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-slate-500">
+                <span className="mb-1.5 block label text-atlas-faint">
                   License
                 </span>
                 <input
                   value={form.license}
                   onChange={(event) => setForm({ ...form, license: event.target.value })}
                   placeholder="CC BY 4.0"
-                  className="w-full rounded-xl border border-atlas-line bg-atlas-ink/60 px-3.5 py-2.5 text-sm text-slate-200 outline-none placeholder:text-slate-600 focus:border-atlas-accent/60"
+                  className="w-full rounded-card border border-atlas-line bg-atlas-ink px-3.5 py-2.5 text-[13px] text-atlas-fg outline-none placeholder:text-atlas-faint focus:border-atlas-accent/60"
                 />
               </label>
               <label className="block">
-                <span className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-slate-500">
+                <span className="mb-1.5 block label text-atlas-faint">
                   Classes
                 </span>
                 <input
                   value={form.classes}
                   onChange={(event) => setForm({ ...form, classes: event.target.value })}
                   placeholder="Wheel, Shelling, ..."
-                  className="w-full rounded-xl border border-atlas-line bg-atlas-ink/60 px-3.5 py-2.5 text-sm text-slate-200 outline-none placeholder:text-slate-600 focus:border-atlas-accent/60"
+                  className="w-full rounded-card border border-atlas-line bg-atlas-ink px-3.5 py-2.5 text-[13px] text-atlas-fg outline-none placeholder:text-atlas-faint focus:border-atlas-accent/60"
                 />
               </label>
             </div>
             {create.isError ? (
-              <div className="rounded-lg border border-rose-400/30 bg-rose-400/10 px-3 py-2 text-xs text-rose-200">
+              <div className="rounded-md border border-atlas-stop/30 bg-atlas-stop/5 px-3 py-2 text-2xs text-atlas-stop">
                 {create.error.message}
               </div>
             ) : null}
             <button
               type="submit"
               disabled={create.isPending}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-atlas-accent px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300 disabled:opacity-60"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-card bg-atlas-accent px-4 py-2.5 text-[13px] font-semibold text-atlas-ink transition hover:bg-atlas-accent/90 disabled:opacity-60"
             >
               <Database size={16} />
               {create.isPending ? "Registering..." : "Register dataset"}
@@ -149,10 +149,10 @@ export default function Datasets() {
 
         <section className="card overflow-hidden">
           <div className="border-b border-atlas-line px-5 py-4">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-slate-300">
+            <h2 className="text-[13px] font-semibold uppercase tracking-label text-atlas-fg">
               Registered datasets
             </h2>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-2xs text-atlas-faint">
               Manifest hashes and splits will be populated by the dataset pipeline.
             </p>
           </div>
@@ -165,8 +165,8 @@ export default function Datasets() {
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead className="border-b border-atlas-line text-xs uppercase tracking-wide text-slate-500">
+              <table className="w-full text-left text-[13px]">
+                <thead className="border-b border-atlas-line text-2xs uppercase tracking-label text-atlas-faint">
                   <tr>
                     <th className="px-5 py-3 font-medium">Dataset</th>
                     <th className="px-5 py-3 font-medium">Classes</th>
@@ -178,17 +178,17 @@ export default function Datasets() {
                   {(datasets.data ?? []).map((dataset) => (
                     <tr key={dataset.id} className="hover:bg-atlas-line/20">
                       <td className="px-5 py-4">
-                        <div className="font-medium text-slate-200">{dataset.name}</div>
-                        <div className="mono text-[11px] text-slate-600">
+                        <div className="font-medium text-atlas-fg">{dataset.name}</div>
+                        <div className="mono text-[11px] text-atlas-faint">
                           {dataset.id} · {dataset.version}
                         </div>
                       </td>
-                      <td className="px-5 py-4 text-xs text-slate-400">
+                      <td className="px-5 py-4 text-2xs text-atlas-muted">
                         {dataset.class_count} · {dataset.classes.slice(0, 3).join(", ")}
                         {dataset.classes.length > 3 ? "..." : ""}
                       </td>
-                      <td className="px-5 py-4 text-xs text-slate-400">{dataset.image_count}</td>
-                      <td className="px-5 py-4 text-xs text-slate-400">
+                      <td className="px-5 py-4 text-2xs text-atlas-muted">{dataset.image_count}</td>
+                      <td className="px-5 py-4 text-2xs text-atlas-muted">
                         {dataset.license ?? "Unknown"}
                       </td>
                     </tr>

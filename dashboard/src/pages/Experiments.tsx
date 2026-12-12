@@ -71,7 +71,7 @@ export default function Experiments() {
       </div>
 
       {experiments.isError || runs.isError ? (
-        <div className="mt-6 rounded-xl border border-rose-400/30 bg-rose-400/10 px-4 py-3 text-sm text-rose-200">
+        <div className="mt-6 rounded-card border border-atlas-stop/30 bg-atlas-stop/5 px-4 py-3 text-[13px] text-atlas-stop">
           Unable to load experiments. Is the backend running?
         </div>
       ) : null}
@@ -102,16 +102,16 @@ export default function Experiments() {
 
           <section className="card mt-6 overflow-hidden">
             <div className="border-b border-atlas-line px-5 py-4">
-              <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-slate-300">
+              <h2 className="text-[13px] font-semibold uppercase tracking-label text-atlas-fg">
                 Comparison
               </h2>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-2xs text-atlas-faint">
                 Latest imported run per experiment. Empty cells mean no evidence, not zero.
               </p>
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead className="border-b border-atlas-line text-xs uppercase tracking-wide text-slate-500">
+              <table className="w-full text-left text-[13px]">
+                <thead className="border-b border-atlas-line text-2xs uppercase tracking-label text-atlas-faint">
                   <tr>
                     <th className="px-5 py-3 font-medium">Field</th>
                     <th className="px-5 py-3 font-medium">{left?.name ?? "Left"}</th>
@@ -211,13 +211,13 @@ function ExperimentPicker({
 }) {
   return (
     <label className="card block p-4">
-      <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
+      <span className="mb-2 block label text-atlas-faint">
         {label}
       </span>
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="w-full rounded-xl border border-atlas-line bg-atlas-ink/60 px-3.5 py-2.5 text-sm text-slate-200 outline-none focus:border-atlas-accent/60"
+        className="w-full rounded-card border border-atlas-line bg-atlas-ink px-3.5 py-2.5 text-[13px] text-atlas-fg outline-none focus:border-atlas-accent/60"
       >
         {experiments.map((experiment) => (
           <option key={experiment.id} value={experiment.id}>
@@ -240,9 +240,9 @@ function ComparisonRow({
 }) {
   return (
     <tr className="hover:bg-atlas-line/20">
-      <td className="px-5 py-3 text-xs font-medium text-slate-500">{label}</td>
-      <td className="px-5 py-3 text-xs text-slate-300">{left ?? "n/a"}</td>
-      <td className="px-5 py-3 text-xs text-slate-300">{right ?? "n/a"}</td>
+      <td className="px-5 py-3 text-2xs font-medium text-atlas-faint">{label}</td>
+      <td className="px-5 py-3 text-2xs text-atlas-fg">{left ?? "n/a"}</td>
+      <td className="px-5 py-3 text-2xs text-atlas-fg">{right ?? "n/a"}</td>
     </tr>
   );
 }

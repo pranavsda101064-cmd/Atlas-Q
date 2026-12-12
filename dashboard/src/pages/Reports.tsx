@@ -46,7 +46,7 @@ export default function Reports() {
           label="Evidence digest"
           value={
             summary.data ? (
-              <span className="mono text-sm">{shortHash(summary.data.evidence_digest, 10)}</span>
+              <span className="mono text-[13px]">{shortHash(summary.data.evidence_digest, 10)}</span>
             ) : (
               "n/a"
             )
@@ -57,17 +57,17 @@ export default function Reports() {
       </div>
 
       {summary.isError ? (
-        <div className="mt-6 rounded-xl border border-rose-400/30 bg-rose-400/10 px-4 py-3 text-sm text-rose-200">
+        <div className="mt-6 rounded-card border border-atlas-stop/30 bg-atlas-stop/5 px-4 py-3 text-[13px] text-atlas-stop">
           Unable to load the report summary. Is the backend running?
         </div>
       ) : null}
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[1.2fr_1fr]">
         <section className="card p-5">
-          <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-slate-300">
+          <h2 className="text-[13px] font-semibold uppercase tracking-label text-atlas-fg">
             Export
           </h2>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-2xs text-atlas-faint">
             Each export is also written to <span className="mono">artifacts/reports</span> with the
             evidence digest in the response headers.
           </p>
@@ -76,40 +76,40 @@ export default function Reports() {
               <a
                 key={item.id}
                 href={api.reportExportUrl(item.id)}
-                className="group rounded-xl border border-atlas-line bg-atlas-ink/40 p-4 transition hover:border-atlas-accent/40"
+                className="group rounded-card border border-atlas-line bg-atlas-raised p-4 transition hover:border-atlas-accent/40"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-semibold text-slate-200">{item.label}</span>
+                  <span className="text-[13px] font-semibold text-atlas-fg">{item.label}</span>
                   <Download
                     size={16}
-                    className="text-slate-500 group-hover:text-atlas-accent"
+                    className="text-atlas-faint group-hover:text-atlas-accent"
                   />
                 </div>
-                <p className="mt-1 text-[11px] text-slate-500">{item.hint}</p>
+                <p className="mt-1 text-[11px] text-atlas-faint">{item.hint}</p>
               </a>
             ))}
           </div>
-          <p className="mono mt-5 break-all rounded-lg border border-atlas-line bg-atlas-ink/60 p-3 text-[11px] text-slate-500">
+          <p className="mono mt-5 break-all rounded-md border border-atlas-line bg-atlas-ink p-3 text-[11px] text-atlas-faint">
             python scripts/reports/export_report.py --format markdown --format json
           </p>
         </section>
 
         <section className="card p-5">
           <div className="flex items-center gap-2">
-            <AlertTriangle size={16} className="text-amber-300" />
-            <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-slate-300">
+            <AlertTriangle size={16} className="text-atlas-warn" />
+            <h2 className="text-[13px] font-semibold uppercase tracking-label text-atlas-fg">
               Limitations
             </h2>
           </div>
-          <p className="mt-2 text-xs text-slate-500">Repeated in every export.</p>
-          <ul className="mt-3 space-y-2 text-xs leading-5 text-slate-400">
+          <p className="mt-2 text-2xs text-atlas-faint">Repeated in every export.</p>
+          <ul className="mt-3 space-y-2 text-2xs leading-5 text-atlas-muted">
             {(summary.data?.limitations ?? ["Loading..."]).map((note) => (
-              <li key={note} className="rounded-lg border border-atlas-line bg-atlas-ink/40 p-3">
+              <li key={note} className="rounded-md border border-atlas-line bg-atlas-raised p-3">
                 {note}
               </li>
             ))}
             {summary.data && summary.data.limitations.length === 0 ? (
-              <li className="text-emerald-300">No limitations recorded for this selection.</li>
+              <li className="text-atlas-ok">No limitations recorded for this selection.</li>
             ) : null}
           </ul>
         </section>

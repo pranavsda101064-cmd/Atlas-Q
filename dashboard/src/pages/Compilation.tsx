@@ -53,7 +53,7 @@ export default function Compilation() {
       </div>
 
       {realMpks === 0 ? (
-        <div className="mt-6 flex gap-3 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-200">
+        <div className="mt-6 flex gap-3 rounded-card border border-atlas-warn/30 bg-atlas-warn/5 px-4 py-3 text-[13px] text-atlas-warn">
           <ShieldAlert size={18} className="mt-0.5 shrink-0" />
           <p>
             No MPK has been produced. The records below are dry-run requests or mock manifests and
@@ -66,10 +66,10 @@ export default function Compilation() {
         <section className="card p-5">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-slate-300">
+              <h2 className="text-[13px] font-semibold uppercase tracking-label text-atlas-fg">
                 ONNX inspection
               </h2>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-2xs text-atlas-faint">
                 Baseline graph evidence for the SiMa handoff.
               </p>
             </div>
@@ -79,46 +79,46 @@ export default function Compilation() {
           </div>
 
           {inspections?.status !== "available" ? (
-            <p className="mt-5 text-sm text-slate-400">
+            <p className="mt-5 text-[13px] text-atlas-muted">
               {inspections?.reason ?? "Inspection artifact not available."}
             </p>
           ) : (
-            <div className="mt-5 space-y-4 text-xs">
+            <div className="mt-5 space-y-4 text-2xs">
               <dl className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <dt className="text-slate-500">Opset / IR</dt>
-                  <dd className="mt-1 text-slate-300">
+                  <dt className="text-atlas-faint">Opset / IR</dt>
+                  <dd className="mt-1 text-atlas-fg">
                     {asString(inspections.opsets?.[0]?.version)} / {asString(inspections.ir_version)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate-500">Initializers</dt>
-                  <dd className="mt-1 text-slate-300">{asString(inspections.initializer_count)}</dd>
+                  <dt className="text-atlas-faint">Initializers</dt>
+                  <dd className="mt-1 text-atlas-fg">{asString(inspections.initializer_count)}</dd>
                 </div>
                 <div className="sm:col-span-2">
-                  <dt className="text-slate-500">Input</dt>
-                  <dd className="mono mt-1 break-all text-slate-300">
+                  <dt className="text-atlas-faint">Input</dt>
+                  <dd className="mono mt-1 break-all text-atlas-fg">
                     {inspections.inputs?.map((input) => `${input.name} ${input.shape.join("x")} ${input.dtype}`).join(", ")}
                   </dd>
                 </div>
                 <div className="sm:col-span-2">
-                  <dt className="text-slate-500">Output</dt>
-                  <dd className="mono mt-1 break-all text-slate-300">
+                  <dt className="text-atlas-faint">Output</dt>
+                  <dd className="mono mt-1 break-all text-atlas-fg">
                     {inspections.outputs?.map((output) => `${output.name} ${output.shape.join("x")} ${output.dtype}`).join(", ")}
                   </dd>
                 </div>
               </dl>
 
               <div className="border-t border-atlas-line pt-4">
-                <div className="text-slate-500">Watched operators</div>
+                <div className="text-atlas-faint">Watched operators</div>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {Object.entries(watched).map(([name, count]) => (
                     <span
                       key={name}
                       className={
                         asNumber(count) > 0
-                          ? "rounded-full border border-atlas-accent/30 bg-atlas-accent/10 px-2.5 py-1 text-atlas-accent"
-                          : "rounded-full border border-atlas-line bg-atlas-ink/50 px-2.5 py-1 text-slate-500"
+                          ? "rounded border border-atlas-accent/40 bg-atlas-accent/10 px-2.5 py-1 text-atlas-accent"
+                          : "rounded border border-atlas-line bg-atlas-raised px-2.5 py-1 text-atlas-faint"
                       }
                     >
                       {name}: {count}
@@ -127,7 +127,7 @@ export default function Compilation() {
                 </div>
               </div>
 
-              <p className="border-t border-atlas-line pt-4 text-slate-500">
+              <p className="border-t border-atlas-line pt-4 text-atlas-faint">
                 NMS is not in the graph; the output is a raw detection tensor. A graph cut remains
                 deferred until the installed compiler rejects an operator.
               </p>
@@ -137,16 +137,16 @@ export default function Compilation() {
 
         <section className="card overflow-hidden">
           <div className="border-b border-atlas-line px-5 py-4">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-slate-300">
+            <h2 className="text-[13px] font-semibold uppercase tracking-label text-atlas-fg">
               Compile records
             </h2>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-2xs text-atlas-faint">
               Request JSON, mock manifests, and any real MPK output.
             </p>
           </div>
 
           {runs.isError ? (
-            <div className="px-5 py-6 text-sm text-rose-200">Unable to load compile records.</div>
+            <div className="px-5 py-6 text-[13px] text-atlas-stop">Unable to load compile records.</div>
           ) : data.length === 0 ? (
             <div className="p-5">
               <EmptyState
@@ -160,29 +160,29 @@ export default function Compilation() {
                 <article key={run.id} className="p-5">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <h3 className="text-sm font-semibold text-slate-200">{run.name}</h3>
-                      <p className="mt-1 text-[11px] text-slate-500">
+                      <h3 className="text-[13px] font-semibold text-atlas-fg">{run.name}</h3>
+                      <p className="mt-1 text-[11px] text-atlas-faint">
                         {formatDate(run.created_at)}
                       </p>
                     </div>
                     <ProvenanceBadge value={run.provenance} />
                   </div>
-                  <div className="mt-3 grid gap-2 text-xs sm:grid-cols-2">
+                  <div className="mt-3 grid gap-2 text-2xs sm:grid-cols-2">
                     <div>
-                      <span className="text-slate-500">Status: </span>
-                      <span className="text-slate-300">{run.status}</span>
+                      <span className="text-atlas-faint">Status: </span>
+                      <span className="text-atlas-fg">{run.status}</span>
                     </div>
                     <div>
-                      <span className="text-slate-500">Target: </span>
-                      <span className="text-slate-300">{run.target}</span>
+                      <span className="text-atlas-faint">Target: </span>
+                      <span className="text-atlas-fg">{run.target}</span>
                     </div>
                     <div className="sm:col-span-2">
-                      <span className="text-slate-500">Config: </span>
-                      <span className="mono break-all text-slate-400">{run.config_path || "n/a"}</span>
+                      <span className="text-atlas-faint">Config: </span>
+                      <span className="mono break-all text-atlas-muted">{run.config_path || "n/a"}</span>
                     </div>
                     <div className="sm:col-span-2">
-                      <span className="text-slate-500">MPK: </span>
-                      <span className="mono break-all text-slate-400">
+                      <span className="text-atlas-faint">MPK: </span>
+                      <span className="mono break-all text-atlas-muted">
                         {run.mpk_path ?? "none produced"}
                         {run.mpk_sha256 ? ` · ${shortHash(run.mpk_sha256, 16)}` : ""}
                       </span>

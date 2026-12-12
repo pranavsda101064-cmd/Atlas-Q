@@ -409,12 +409,29 @@ Dataset preparation output:
 
 Measured desktop results (`provenance = measured_desktop`):
 
-| Metric | Validation | Test |
+| Metric | Validation (17 imgs, all 4 classes) | Test (9 imgs, 3 of 4 classes) |
 | --- | ---: | ---: |
 | Precision | 0.906 | 0.977 |
 | Recall | 0.875 | 0.857 |
 | mAP50 | 0.952 | 0.918 |
 | mAP50-95 | 0.687 | 0.661 |
+
+**Which column to quote.** Validation is the headline figure: it is the split the
+checkpoint was selected on, and it contains instances of all four classes. The test
+split is reported because it is the authors' official held-out partition, but it holds
+9 images, one class (`Discoloration`) has zero instances in it, and a single box moving
+across a threshold shifts these numbers by several points. Do not present test numbers
+as a production accuracy estimate and do not compare them to benchmarks measured on
+larger splits.
+
+The 803/17/9 partition is the dataset authors' own train/valid/test split (Roboflow
+export, version 3, CC BY 4.0) and is preserved exactly. It was not re-cut here, because
+re-partitioning would train on the authors' held-out images.
+
+Frames in train and valid share numeric prefixes (for example `frame5984`, `frame5985`)
+and differ only by a Roboflow augmentation hash, so augmented variants of one source
+frame can appear on both sides of the train/valid boundary. This is an upstream property
+of the published dataset; cross-validation results below inherit it.
 
 Test per-class results:
 
@@ -426,7 +443,6 @@ Test per-class results:
 | Wheel | 0.961 | 1.000 | 1.000 | 0.974 |
 
 Discoloration has no test-split instances, so test per-class numbers for that class are unavailable. The official validation and test splits are very small (17 and 9 images), so these metrics have high variance and should not be treated as production accuracy estimates.
-
 Export and parity:
 
 | Artifact | Value |
@@ -442,7 +458,61 @@ Export and parity:
 | ONNX CPU test mAP50-95 | 0.657 |
 | ONNX CPU inference | 47.6 ms/image (ONNX Runtime CPU) |
 
+The ONNX figures above are the same 9-image test split as the PyTorch column; the
+0.004 mAP50-95 gap between them is the export cost, not model error.
+
 All results in this section are desktop measurements, not Modalix measurements.
+
+### 7.x Cross-validation (the number to quote for generalization)
+
+The 17-image validation and 9-image test splits are too small to distinguish a good model
+from a lucky one. To get a stable estimate without touching the authors' held-out images,
+`scripts/training/cross_validate.py` runs k-fold cross-validation **over the 803 training
+images only**. The validation and test partitions are never read, so these figures stay
+comparable with the published split.
+
+Two fold construction modes exist, because Roboflow's export ships ~8.6 augmented copies per
+source frame (803 images, 93 distinct source frames):
+
+| Fold grouping | Held out | mAP50 | mAP50-95 | Precision | Recall |
+| --- | --- | --- | --- | --- | --- |
+| **`frame` (frame-disjoint)** | 93 whole source frames | **0.950 ± 0.022** | **0.711 ± 0.004** | 0.960 ± 0.029 | 0.905 ± 0.025 |
+| `image` (leaky control) | individual images | 0.949 ± 0.007 | 0.712 ± 0.017 | 0.953 ± 0.024 | 0.904 ± 0.013 |
+
+Both runs are 5-fold, seed 42, 640 px, on the local RTX 3050 Ti.
+
+The frame-disjoint row is the defensible one. In `image` mode a source frame's augmented
+siblings routinely straddle the train/validation boundary: 397 of 803 validation images
+(49%) had at least one sibling in the training set. In `frame` mode that count is **0**, by
+construction, in every fold.
+
+The interesting result is that **leakage was not inflating the score**: mAP50-95 moves from
+0.712 (leaky) to 0.711 (frame-disjoint), which is well inside one standard deviation. The
+model is therefore generalizing to unseen *frames*, not merely memorizing augmentations of
+frames it has already seen. This is a stronger claim than the validation split alone
+supports, and it is the one worth making.
+
+Per-class mAP50-95, frame-disjoint (5 folds, mean ± std across folds):
+
+| Class | mAP50-95 | Precision | Recall | Comment |
+| --- | --- | --- | --- | --- |
+| Cracks-Scratches | 0.391 ± 0.045 | 0.911 | 0.632 | The weak point: thin, low-contrast scratches, and recall is what suffers. |
+| Discoloration | 0.718 ± 0.054 | 0.962 | 0.996 | |
+| Shelling | 0.753 ± 0.039 | 0.969 | 0.992 | |
+| Wheel | 0.980 ± 0.002 | 0.997 | 1.000 | Effectively solved; dominates the overall mean. |
+
+The overall figures are class-averaged, so the strong Wheel score props them up. Judge the
+model on Cracks-Scratches: it finds roughly two thirds of real scratches and localizes them
+loosely. Per-class numbers come from the same 5 folds and inherit their variance.
+
+Reproduce (writes local JSON under the gitignored `artifacts/` directory):
+
+```powershell
+.venv\Scripts\python.exe scripts\training\cross_validate.py --folds 5 --seed 42 --group frame
+.venv\Scripts\python.exe scripts\training\cross_validate.py --folds 5 --seed 42 --group image
+```
+
+The reports are surfaced in the dashboard on the **Training** page.
 
 ---
 
@@ -1230,7 +1300,8 @@ ATLAS-Q is a local development tool, but it handles sensitive infrastructure and
 - Polygons converted to normalized YOLO detection boxes; no invalid lines were skipped.
 - Prepared dataset contains 829 images and 2,565 boxes across the provided train/valid/test splits.
 - YOLOv8n trained for 50 epochs at 640 px, batch 16, seed 42 on the RTX 3050 Ti.
-- Desktop test metrics: mAP50 0.918, mAP50-95 0.661, precision 0.977, recall 0.857.
+- Desktop validation metrics (headline): mAP50 0.952, mAP50-95 0.687, precision 0.906, recall 0.875.
+- Desktop test metrics (9 images, Discoloration absent; high variance): mAP50 0.918, mAP50-95 0.661, precision 0.977, recall 0.857.
 - Best checkpoint and ONNX artifact recorded with SHA256 hashes and reproducibility manifests.
 - ONNX opset 17 export verified against PyTorch: max abs diff 8.24e-4, tolerance 1e-3.
 - ONNX Runtime CPU validation: mAP50 0.909, mAP50-95 0.657.

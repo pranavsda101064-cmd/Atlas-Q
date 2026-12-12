@@ -333,6 +333,29 @@ export interface TrainingEvaluation {
   fitness: number | null;
 }
 
+export interface CrossValStat {
+  mean: number;
+  std: number;
+}
+
+export interface CrossValidationReport {
+  path: string;
+  created_at: string | null;
+  provenance: string | null;
+  /** "frame" holds out whole source frames; "image" leaks augmentation siblings. */
+  group: string;
+  folds: number;
+  seed: number;
+  imgsz: number;
+  batch: number;
+  evaluated_split: string;
+  weights_sha256: string | null;
+  aggregates: Record<string, CrossValStat>;
+  per_class_aggregates: Record<string, Record<string, CrossValStat>>;
+  leakage: { frames_also_in_train_total?: number; val_frames_total?: number };
+  fold_records: Record<string, unknown>[];
+}
+
 export interface TrainingIndex {
   run_root: string;
   metrics_dir: string;
@@ -340,6 +363,7 @@ export interface TrainingIndex {
   classes: string[];
   runs: TrainingRun[];
   evaluations: TrainingEvaluation[];
+  cross_validation: CrossValidationReport[];
   notes: string[];
   checked: { run_root_exists: boolean; metrics_dir_exists: boolean };
 }

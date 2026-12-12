@@ -181,6 +181,48 @@ def evaluation_directories(artifact_root: Path) -> list[Path]:
     return [Path.cwd() / "artifacts" / "models", artifact_root / "models"]
 
 
+def index_cross_validation(directory: Path) -> list[dict[str, Any]]:
+    """Load cross-validation reports written by scripts/training/cross_validate.py.
+
+    Each report covers the *training* split only; the authors' valid and test
+    partitions are never read. ``group`` records whether folds held out whole source
+    frames (``frame``) or individual images (``image``, which leaks augmentation
+    siblings and overstates accuracy).
+    """
+    if not directory.is_dir():
+        return []
+    reports: list[dict[str, Any]] = []
+    for path in sorted(directory.glob("faultseg_yolov8n_crossval*.json")):
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            continue
+        aggregates = payload.get("aggregates") or {}
+        if not aggregates:
+            continue
+        reports.append(
+            {
+                "path": path.as_posix(),
+                "created_at": payload.get("created_at"),
+                "provenance": payload.get("provenance"),
+                "group": payload.get("group", "image"),
+                "folds": payload.get("folds"),
+                "seed": payload.get("seed"),
+                "imgsz": payload.get("imgsz"),
+                "batch": payload.get("batch"),
+                "evaluated_split": payload.get("evaluated_split"),
+                "weights_sha256": payload.get("weights_sha256"),
+                "aggregates": aggregates,
+                "per_class_aggregates": payload.get("per_class_aggregates") or {},
+                "leakage": payload.get("leakage") or {},
+                "fold_records": payload.get("fold_records") or [],
+            }
+        )
+    # Frame-disjoint first: it is the defensible number and leads the UI.
+    reports.sort(key=lambda report: (report["group"] != "frame", report["group"]))
+    return reports
+
+
 def index_training(
     run_root: Path,
     metrics_dir: Path,
@@ -221,6 +263,7 @@ def index_training(
         "classes": list(class_names),
         "runs": runs,
         "evaluations": evaluations,
+        "cross_validation": index_cross_validation(metrics_dir),
         "notes": [
             "Training ran on this laptop, so this is measured_desktop reference evidence.",
             "No Modalix training or on-device accuracy exists.",
