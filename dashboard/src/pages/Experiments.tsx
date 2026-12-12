@@ -24,8 +24,11 @@ export default function Experiments() {
 
   const data = experiments.data ?? [];
   const runData = runs.data ?? [];
+  // Fallbacks must never resolve to the same experiment, otherwise the table compares
+  // a variant against itself and still looks like real evidence.
   const left = data.find((item) => item.id === leftId) ?? data[0];
-  const right = data.find((item) => item.id === rightId) ?? data[1];
+  const rightFallback = data.find((item) => item.id !== left?.id);
+  const right = data.find((item) => item.id === rightId) ?? rightFallback;
   const leftRun = left ? latestRun(left, runData) : undefined;
   const rightRun = right ? latestRun(right, runData) : undefined;
 

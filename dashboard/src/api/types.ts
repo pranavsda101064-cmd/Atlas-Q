@@ -265,6 +265,159 @@ export interface SyncReport {
   error?: string;
 }
 
+export interface TrainingEpoch {
+  epoch: number;
+  time_s?: number | null;
+  train_box_loss?: number | null;
+  train_cls_loss?: number | null;
+  train_dfl_loss?: number | null;
+  precision?: number | null;
+  recall?: number | null;
+  map50?: number | null;
+  map50_95?: number | null;
+  val_box_loss?: number | null;
+  val_cls_loss?: number | null;
+  val_dfl_loss?: number | null;
+}
+
+export interface TrainingPlot {
+  name: string;
+  path: string;
+  exists: boolean;
+}
+
+export interface TrainingRun {
+  name: string;
+  path: string;
+  root: string;
+  dataset: string | null;
+  base_model: string | null;
+  epochs_configured: number | null;
+  batch: number | null;
+  imgsz: number | null;
+  seed: number | null;
+  device: string | null;
+  optimizer: string | null;
+  created_at: string;
+  epochs_completed: number;
+  train_seconds: number | null;
+  epochs: TrainingEpoch[];
+  best_epoch: TrainingEpoch | null;
+  weights: { path: string; sha256: string; size_bytes: number } | null;
+  plots: TrainingPlot[];
+  provenance: string;
+  note: string;
+}
+
+export interface TrainingClassScore {
+  precision: number | null;
+  recall: number | null;
+  ap50: number | null;
+  ap50_95: number | null;
+}
+
+export interface TrainingEvaluation {
+  path: string;
+  sha256: string;
+  created_at: string | null;
+  split: string | null;
+  provenance: string | null;
+  weights: string | null;
+  weights_sha256: string | null;
+  results: Record<string, number>;
+  per_class: Record<string, TrainingClassScore>;
+  present_classes: string[];
+  absent_classes: string[];
+  confusion_matrix: number[][];
+  speed_ms: Record<string, number>;
+  fitness: number | null;
+}
+
+export interface TrainingIndex {
+  run_root: string;
+  metrics_dir: string;
+  provenance: string;
+  classes: string[];
+  runs: TrainingRun[];
+  evaluations: TrainingEvaluation[];
+  notes: string[];
+  checked: { run_root_exists: boolean; metrics_dir_exists: boolean };
+}
+
+export interface DevkitAuditCheck {
+  name: string;
+  command: string[];
+  executable: string | null;
+  exit_code: number | null;
+  stdout: string;
+  stderr: string;
+}
+
+export interface DevkitAudit {
+  path: string;
+  created_at: string | null;
+  hostname: string | null;
+  os_release: string | null;
+  read_only: boolean;
+  checks: DevkitAuditCheck[];
+  found: string[];
+  missing: string[];
+  sdks: { path: string; exists: boolean }[];
+  python_packages: Record<string, string>;
+  serial_devices: string[];
+  notes: string[];
+}
+
+export interface DeploymentReadiness {
+  artifact_root: string;
+  status: string;
+  summary_path: string | null;
+  audit: DevkitAudit | null;
+  compile_records: number;
+  mpk_artifacts: number;
+  measured_hardware_benchmarks: number;
+  checklist: { step: string; status: string; evidence: string | null }[];
+  warnings: string[];
+  notes: string[];
+}
+
+export interface AppSettings {
+  app: string;
+  version: string;
+  environment: string;
+  log_level: string;
+  python: string;
+  platform: string;
+  cpu_count: number;
+  memory_total_bytes: number;
+  paths: {
+    data_root: string;
+    artifact_root: string;
+    database_url: string;
+  };
+  database_kind: string;
+  remote_execution: {
+    sima_remote_enabled: boolean;
+    sima_ssh_host: string | null;
+    sima_ssh_user: string | null;
+    sima_ssh_key: string | null;
+    sima_devkit_host: string | null;
+  };
+  defaults: {
+    default_page_size: number;
+    sync_on_startup: boolean;
+    cors_origins: string;
+  };
+  hardware: HardwareInfo[];
+  notes: string[];
+}
+
+export interface PackageVersions {
+  packages: Record<string, string | null>;
+  missing: string[];
+  note: string;
+}
+
 export interface ReportSummary {
   generated_at: string;
   summary: {

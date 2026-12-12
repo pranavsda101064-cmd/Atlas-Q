@@ -18,13 +18,16 @@ from backend.app.api import (
     calibration,
     compilation,
     datasets,
+    deployment,
     hardware,
     jobs,
     models,
     quantization,
     reports,
     system,
+    training,
 )
+from backend.app.api import settings as settings_api
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -80,6 +83,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(calibration.router)
     app.include_router(quantization.router)
     app.include_router(compilation.router)
+    app.include_router(training.router)
+    app.include_router(deployment.router)
+    app.include_router(settings_api.router)
     app.include_router(benchmarks.router)
     app.include_router(reports.router)
     app.include_router(jobs.router)

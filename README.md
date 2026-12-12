@@ -959,16 +959,16 @@ ATLASQ_SIMA_DEVKIT_HOST=
 1. **Overview:** recent experiments, device status, provenance summary.
 2. **Models:** registered PyTorch/ONNX artifacts, hashes, parity and graph inspection (implemented).
 3. **Datasets:** dataset manifests, splits, class maps, checksums (implemented).
-4. **Training:** configurations, runs, metrics, confusion matrices.
+4. **Training:** runs, hyperparameters, per-epoch metrics, training curves, PyTorch vs ONNX test-split evaluation, confusion matrices (implemented).
 5. **Calibration:** calibration sets, sampling strategy, NHWC tensor metadata (implemented).
 6. **Quantization:** precision variants, calibration method, status (implemented).
 7. **Compilation:** graph inspection, compiler requests, MPK status (implemented).
-8. **Deployment:** artifact staging and device readiness.
+8. **Deployment:** read-only readiness derived from the DevKit audit, compile records, and MPK presence (implemented).
 9. **Benchmarks:** bundle import, latency, throughput, memory, power provenance (implemented).
 10. **Experiments:** side-by-side comparison of latest evidence (implemented).
 11. **Reports:** export and share results (implemented).
 12. **Hardware:** adapters, device inventory, connection status, audit output (implemented).
-13. **Settings:** paths, versions, safety switches.
+13. **Settings:** paths, versions, safety switches (implemented, secrets masked).
 
 ### Backend endpoints
 
@@ -997,6 +997,11 @@ GET    /api/experiments
 GET    /api/reports/summary
 GET    /api/reports/export?format=markdown|json|csv|html
 GET    /api/reports/formats
+GET    /api/training/runs
+GET    /api/training/runs/plots/{start}-{end}
+GET    /api/deployment/readiness
+GET    /api/settings
+GET    /api/settings/versions
 POST   /api/results/import
 GET    /api/jobs
 GET    /api/jobs/{id}
@@ -1009,12 +1014,11 @@ Planned groups:
 
 ```text
 POST   /api/models/import
-POST   /api/training/runs
 POST   /api/export/onnx
 POST   /api/calibration/sets
 POST   /api/quantization/runs
 POST   /api/compilation/runs
-```
+POST   /api/training/runs   (launching a training job from the UI)```
 
 Final routes will be documented in OpenAPI and may evolve.
 
@@ -1274,6 +1278,19 @@ ATLAS-Q is a local development tool, but it handles sensitive infrastructure and
 - Local suite: 81 tests pass; Ruff passes; dashboard production build passes (299 kB JS).
 - No SiMa compile, MPK, or hardware benchmark has been claimed.
 
+### M6 completion notes (evidence validation and real pages)
+
+- Re-ran `scripts/training/evaluate.py` on the test split: every metric, per-class score, and confusion matrix reproduced the stored values exactly, confirming the checkpoint and metrics are reproducible.
+- Verified the shipped `artifacts/models/faultseg_yolov8n_best.pt` is byte-identical (SHA256 `a2b0510d…`) to `runs/detect/faultseg_yolov8n/weights/best.pt`.
+- Added an equal-configuration CUDA benchmark (`pytorch 2.6.0+cu124`, 10 warmup, 100 iterations) and re-ran the CPU ONNX benchmark with the same settings. p50: CPU 118.17 ms vs GPU 13.59 ms (8.69x). The earlier 101.50 ms CPU figure used only 5 iterations and is not directly comparable.
+- Replaced the Training, Deployment, and Settings placeholders with pages backed by real data; removed `PlaceholderPage`, so no route is a stub any more.
+- Added `src/atlasq/training` (reads `results.csv`, `args.yaml`, best checkpoint hash, plots, and evaluation JSON), `src/atlasq/deployment` (readiness derived from the DevKit audit, compile records, and MPK presence), and routes `GET /api/training/runs`, `GET /api/training/runs/plots/{start}-{end}`, `GET /api/deployment/readiness`, `GET /api/settings`, `GET /api/settings/versions`.
+- Settings masks SSH key material; only "set" or "not set" is returned.
+- Fixed the Experiments comparison: the right-hand fallback previously resolved to `data[1]`, which is `undefined` with a single experiment, leaving the whole right column as `n/a`. It now never resolves to the same experiment as the left column.
+- The persisted DevKit audit in `artifacts/sima/audit` was captured on this Windows workstation, not on a DevKit (17 of 21 probes failed, no SiMa SDK). The Deployment page reports that explicitly rather than presenting it as a hardware audit.
+- Local suite: 105 tests pass; Ruff passes; dashboard production build passes (320 kB JS).
+- Still no SiMa compile, MPK, or hardware benchmark has been claimed.
+
 ---
 
 ## 21. What Happens Next
@@ -1297,6 +1314,10 @@ Run the handoff on real hardware, following [`docs/SIMA_HANDOFF_RUNBOOK.md`](doc
 4. Power and energy remain `unavailable` everywhere; no telemetry source has been read.
 5. Deployment (MPK staging onto the DevKit) has no verified, documented procedure yet.
 6. Report exports always describe the whole local database; per-experiment filtering is not implemented.
+7. The Training page is read-only; training jobs cannot be launched from the UI (`POST /api/training/runs` is not implemented).
+8. `Discoloration` has no instances in the test split, so its AP is undefined, not zero, and it is reported as such.
+9. The DevKit audit on disk came from this Windows host, not a DevKit, and must be replaced after the handoff.
+10. `make` is not available on this Windows workstation; run the documented `python` and `npm` commands directly.
 
 ### After local build
 

@@ -1,21 +1,25 @@
 import type {
+  AppSettings,
   BenchmarkRun,
   CalibrationSet,
   CompilationInspection,
   CompilationRun,
   Dataset,
   DatasetCreate,
+  DeploymentReadiness,
   Experiment,
   HardwareAudit,
   HardwareInfo,
   Health,
   Job,
   ModelArtifact,
+  PackageVersions,
   QuantizationRun,
   ResultImportResponse,
   ReportSummary,
   SyncReport,
   SystemInfo,
+  TrainingIndex,
 } from "./types";
 
 const API_BASE = import.meta.env.VITE_API_BASE ?? "";
@@ -60,6 +64,12 @@ export const api = {
 
   benchmarkRuns: (limit = 100) => request<BenchmarkRun[]>(`/api/benchmarks/runs?limit=${limit}`),
   experiments: () => request<Experiment[]>("/api/experiments"),
+  training: () => request<TrainingIndex>("/api/training/runs"),
+  trainingPlotUrl: (start: number, end: number) =>
+    `/api/training/runs/plots/${encodeURIComponent(`${start}-${end}`)}`,
+  deployment: () => request<DeploymentReadiness>("/api/deployment/readiness"),
+  settings: () => request<AppSettings>("/api/settings"),
+  versions: () => request<PackageVersions>("/api/settings/versions"),
   importResult: (payload: { bundle?: Record<string, unknown>; path?: string }) =>
     request<ResultImportResponse>("/api/results/import", {
       method: "POST",
