@@ -1,11 +1,19 @@
 import type {
+  BenchmarkRun,
+  CalibrationSet,
+  CompilationInspection,
+  CompilationRun,
   Dataset,
   DatasetCreate,
+  Experiment,
   HardwareAudit,
   HardwareInfo,
   Health,
   Job,
   ModelArtifact,
+  QuantizationRun,
+  ResultImportResponse,
+  SyncReport,
   SystemInfo,
 } from "./types";
 
@@ -42,6 +50,22 @@ export const api = {
     }),
 
   models: () => request<ModelArtifact[]>("/api/models"),
+
+  calibrationSets: () => request<CalibrationSet[]>("/api/calibration/sets"),
+  quantizationRuns: () => request<QuantizationRun[]>("/api/quantization/runs"),
+  compilationRuns: () => request<CompilationRun[]>("/api/compilation/runs"),
+  compilationInspection: () =>
+    request<CompilationInspection>("/api/compilation/inspection"),
+
+  benchmarkRuns: (limit = 100) => request<BenchmarkRun[]>(`/api/benchmarks/runs?limit=${limit}`),
+  experiments: () => request<Experiment[]>("/api/experiments"),
+  importResult: (payload: { bundle?: Record<string, unknown>; path?: string }) =>
+    request<ResultImportResponse>("/api/results/import", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  syncWorkspace: () =>
+    request<SyncReport>("/api/system/sync", { method: "POST" }),
 
   jobs: (limit = 25) => request<Job[]>(`/api/jobs?limit=${limit}`),
   job: (id: string) => request<Job>(`/api/jobs/${id}`),

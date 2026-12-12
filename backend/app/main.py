@@ -9,10 +9,21 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from atlasq import __version__
+from atlasq.benchmarks.registry import sync_workspace
 from atlasq.config import Settings, get_settings
 from atlasq.db import Database
 from atlasq.jobs import JobManager
-from backend.app.api import datasets, hardware, jobs, models, system
+from backend.app.api import (
+    benchmarks,
+    calibration,
+    compilation,
+    datasets,
+    hardware,
+    jobs,
+    models,
+    quantization,
+    system,
+)
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -29,6 +40,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.state.db = database
         app.state.jobs = job_manager
         app.state.recovered_jobs = recovered
+        app.state.sync_report = None
+        if app_settings.sync_on_startup:
+            with database.session() as session:
+                try:
+                    app.state.sync_report = sync_workspace(
+                        session, artifact_root=app_settings.artifact_root
+                    )
+                except Exception as exc:  # noqa: BLE001 - startup must stay usable
+                    session.rollback()
+                    app.state.sync_report = {
+                        "error": f"{type(exc).__name__}: {exc}",
+                        "warnings": ["Workspace artifact sync failed."],
+                    }
         try:
             yield
         finally:
@@ -52,6 +76,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(hardware.router)
     app.include_router(datasets.router)
     app.include_router(models.router)
+    app.include_router(calibration.router)
+    app.include_router(quantization.router)
+    app.include_router(compilation.router)
+    app.include_router(benchmarks.router)
     app.include_router(jobs.router)
 
     @app.get("/")

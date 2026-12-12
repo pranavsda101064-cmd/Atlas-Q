@@ -101,3 +101,57 @@ class BenchmarkRun(Base):
     metrics_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
     raw_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class CalibrationSet(Base):
+    __tablename__ = "calibration_sets"
+
+    id: Mapped[str] = mapped_column(String(40), primary_key=True, default=lambda: new_id("cal"))
+    name: Mapped[str] = mapped_column(String(120), unique=True, index=True)
+    method: Mapped[str] = mapped_column(String(240), default="")
+    seed: Mapped[int] = mapped_column(Integer, default=42)
+    image_count: Mapped[int] = mapped_column(Integer, default=0)
+    defect_boxes: Mapped[int] = mapped_column(Integer, default=0)
+    images_with_defects: Mapped[int] = mapped_column(Integer, default=0)
+    layout: Mapped[str] = mapped_column(String(20), default="NHWC")
+    tensor_shape: Mapped[list[int]] = mapped_column(JSON, default=list)
+    tensor_dtype: Mapped[str] = mapped_column(String(40), default="uint8")
+    selection_sha256: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    tensor_sha256: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    manifest_path: Mapped[str] = mapped_column(Text, default="")
+    manifest_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class QuantizationRun(Base):
+    __tablename__ = "quantization_runs"
+
+    id: Mapped[str] = mapped_column(String(40), primary_key=True, default=lambda: new_id("quant"))
+    name: Mapped[str] = mapped_column(String(160), unique=True, index=True)
+    precision: Mapped[str] = mapped_column(String(40), default="int8")
+    calibration_set: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    method: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    status: Mapped[str] = mapped_column(String(40), default="prepared")
+    provenance: Mapped[str] = mapped_column(String(40), default="unavailable")
+    target: Mapped[str] = mapped_column(String(160), default="SiMa.ai Modalix")
+    config_path: Mapped[str] = mapped_column(Text, default="")
+    config_sha256: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    config_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class CompilationRun(Base):
+    __tablename__ = "compilation_runs"
+
+    id: Mapped[str] = mapped_column(String(40), primary_key=True, default=lambda: new_id("compile"))
+    name: Mapped[str] = mapped_column(String(160), unique=True, index=True)
+    config_path: Mapped[str] = mapped_column(Text, default="")
+    status: Mapped[str] = mapped_column(String(40), default="not_run")
+    provenance: Mapped[str] = mapped_column(String(40), default="unavailable")
+    target: Mapped[str] = mapped_column(String(160), default="SiMa.ai Modalix")
+    mpk_path: Mapped[str | None] = mapped_column(Text, nullable=True)
+    mpk_sha256: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    command: Mapped[str | None] = mapped_column(Text, nullable=True)
+    log_path: Mapped[str | None] = mapped_column(Text, nullable=True)
+    request_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

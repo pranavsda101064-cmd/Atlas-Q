@@ -19,6 +19,7 @@ def settings(tmp_path: Path) -> Settings:
         artifact_root=tmp_path / "artifacts",
         cors_origins="http://localhost:5173",
         sima_remote_enabled=False,
+        sync_on_startup=False,
     )
 
 

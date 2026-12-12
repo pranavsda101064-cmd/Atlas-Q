@@ -6,7 +6,7 @@ ATLAS-Q is a modular, local-first platform for preparing, quantizing, deploying,
 
 The first target workload is railway inspection: train a YOLOv8n detector, export it to ONNX, generate calibration datasets, compile it for Modalix, run inference on the DevKit, and compare accuracy, latency, throughput, and power against a desktop reference.
 
-> **Current status:** M3 local preparation complete. FaultSeg is prepared, YOLOv8n is trained and exported, calibration sets A/B/C and NHWC tensors are generated with manifests, quantization request configs live in `configs/quantization`, and the SiMa handoff scripts are ready for a read-only audit. No SiMa compile, MPK, or hardware measurement has been produced. Next: M4 desktop benchmarks, result import, and comparison UI. This README is the project source of truth and will be updated as milestones complete.
+> **Current status:** M4 local implementation complete. The repository now includes a repeatable desktop benchmark harness (ONNX Runtime and PyTorch), a versioned result-bundle schema with enforced provenance, idempotent workspace sync, result import, and real dashboard pages for models, calibration, quantization, compilation, benchmarks, and experiments. No SiMa compile, MPK, or hardware measurement has been produced. Next: M5 reports, runbooks, and final verification. This README is the project source of truth and will be updated as milestones complete.
 
 ---
 
@@ -577,17 +577,28 @@ If the SiMa runtime performs preprocessing or postprocessing inside the compiled
 
 ### 9.5 Result import
 
-The user runs the SiMa handoff scripts and produces a result bundle. ATLAS-Q imports:
+Benchmark evidence moves as a versioned `atlasq.result_bundle/v1` JSON bundle. A bundle contains the device identity, runtime and model hashes, input configuration, raw latency samples, throughput, power/accuracy status, environment, limitations, and optional on-device attestation. The schema is defined in `src/atlasq/benchmarks/bundle.py`.
 
-- Run metadata.
-- Device and SDK versions.
-- Raw logs.
-- Latency samples.
-- Accuracy metrics.
-- Power/telemetry records or explicit unavailable markers.
-- Artifact hashes.
+Import is allowed from a validated JSON object or from a path confined to the workspace/artifact root. The database stores the full raw bundle plus a canonical SHA256; duplicate bundles are not inserted twice. Provenance is enforced at validation time:
 
-Imported results are marked `measured_hardware` only when the bundle proves they came from the device.
+- `measured_desktop` requires `device.kind=desktop`, a named device, a model SHA256, and raw latency samples.
+- `measured_hardware` requires `device.kind=sima`, `attestation.on_device=true`, the exact command, a log SHA256, SDK version, and runtime version.
+- `simulated` and `mock` require matching device kinds and are never treated as hardware evidence.
+- `unavailable`/`unsupported` must state a reason and cannot carry latency samples.
+- Measured power is only accepted from a SiMa device with a telemetry source; measured accuracy requires measured provenance.
+
+Imported results are marked `measured_hardware` only when the bundle proves they came from the device. Desktop bundles are always labeled `measured_desktop` and are stored alongside — never substituted for — hardware evidence.
+
+```powershell
+# Run and register a model-only desktop benchmark
+python scripts/benchmarks/run_desktop_benchmark.py --model artifacts/models/faultseg_yolov8n.onnx --runtime onnxruntime --device cpu --iterations 100 --register
+
+# Import a bundle collected on the SiMa host
+python scripts/benchmarks/import_result.py artifacts/results/sima/benchmark_bundle.json
+
+# Re-register committed manifests and result bundles
+python scripts/benchmarks/sync_workspace.py
+```
 
 ---
 
@@ -634,7 +645,8 @@ Atlas-Q/
 │   ├── datasets/prepare_faultseg.py
 │   ├── quantization/{make_experiment_configs,inspect_onnx}.py
 │   ├── training/{train_faultseg,evaluate,export_onnx,verify_onnx,evaluate_onnx}.py
-│   └── sima/{00_audit_devkit,10_setup_palette,20_compile_int8,30_benchmark_board,40_collect_results}.py
+│   ├── sima/{00_audit_devkit,10_setup_palette,20_compile_int8,30_benchmark_board,40_collect_results}.py
+│   └── benchmarks/{run_desktop_benchmark,import_result,sync_workspace}.py
 ├── configs/quantization/        # generated commit-able request configs
 ├── tests/
 ├── data/                        # gitignored
@@ -755,6 +767,9 @@ make sima-setup       # generate setup_env.sh
 make sima-compile-dry # validate a compile request without compiling
 make sima-mock        # write a mock compile manifest
 make sima-collect     # collect handoff records
+make benchmark-desktop # run and register a desktop ONNX Runtime benchmark
+make benchmark-import BUNDLE=artifacts/results/sima/benchmark_bundle.json
+make sync             # sync manifests and result bundles into SQLite
 ```
 
 On Windows without `make`, run the scripts directly:
@@ -772,6 +787,9 @@ python scripts/quantization/inspect_onnx.py
 python scripts/sima/00_audit_devkit.py
 python scripts/sima/20_compile_int8.py
 python scripts/sima/40_collect_results.py
+python scripts/benchmarks/run_desktop_benchmark.py --model artifacts/models/faultseg_yolov8n.onnx --runtime onnxruntime --device cpu --iterations 100 --register
+python scripts/benchmarks/import_result.py artifacts/results/sima/benchmark_bundle.json
+python scripts/benchmarks/sync_workspace.py
 ```
 
 ---
@@ -915,46 +933,61 @@ ATLASQ_SIMA_DEVKIT_HOST=
 ### Dashboard pages
 
 1. **Overview:** recent experiments, device status, provenance summary.
-2. **Models:** registered models and ONNX artifacts.
-3. **Datasets:** dataset manifests, splits, class maps, checksums.
+2. **Models:** registered PyTorch/ONNX artifacts, hashes, parity and graph inspection (implemented).
+3. **Datasets:** dataset manifests, splits, class maps, checksums (implemented).
 4. **Training:** configurations, runs, metrics, confusion matrices.
-5. **Calibration:** calibration sets, sampling strategy, NHWC preview.
-6. **Quantization:** precision variants, calibration method, status.
-7. **Compilation:** target device, compiler logs, MPK artifacts.
+5. **Calibration:** calibration sets, sampling strategy, NHWC tensor metadata (implemented).
+6. **Quantization:** precision variants, calibration method, status (implemented).
+7. **Compilation:** graph inspection, compiler requests, MPK status (implemented).
 8. **Deployment:** artifact staging and device readiness.
-9. **Benchmarks:** latency, throughput, memory, power, accuracy.
-10. **Experiments:** side-by-side comparison.
+9. **Benchmarks:** bundle import, latency, throughput, memory, power provenance (implemented).
+10. **Experiments:** side-by-side comparison of latest evidence (implemented).
 11. **Reports:** export and share results.
-12. **Hardware:** adapters, device inventory, connection status, audit output.
+12. **Hardware:** adapters, device inventory, connection status, audit output (implemented).
 13. **Settings:** paths, versions, safety switches.
 
 ### Backend endpoints
 
-Planned groups:
+Implemented:
 
 ```text
 GET    /api/health
 GET    /api/system/info
+POST   /api/system/sync
 GET    /api/hardware
 POST   /api/hardware/audit
 GET    /api/datasets
 POST   /api/datasets
 GET    /api/models
 POST   /api/models
+GET    /api/calibration/sets
+GET    /api/calibration/sets/{set_id_or_name}
+GET    /api/quantization/runs
+GET    /api/quantization/runs/{run_id}
+GET    /api/compilation/runs
+GET    /api/compilation/runs/{run_id}
+GET    /api/compilation/inspection
+GET    /api/benchmarks/runs
+GET    /api/benchmarks/runs/{run_id}
+GET    /api/experiments
+POST   /api/results/import
+GET    /api/jobs
+GET    /api/jobs/{id}
+GET    /api/jobs/{id}/events
+POST   /api/jobs/{id}/cancel
+POST   /api/jobs/demo
+```
+
+Planned groups:
+
+```text
 POST   /api/models/import
 POST   /api/training/runs
-GET    /api/training/runs
 POST   /api/export/onnx
 POST   /api/calibration/sets
 POST   /api/quantization/runs
 POST   /api/compilation/runs
-POST   /api/benchmarks/runs
-GET    /api/benchmarks/runs
-POST   /api/results/import
 GET    /api/reports
-GET    /api/jobs
-GET    /api/jobs/{id}/events
-POST   /api/jobs/{id}/cancel
 ```
 
 Final routes will be documented in OpenAPI and may evolve.
@@ -1138,7 +1171,7 @@ ATLAS-Q is a local development tool, but it handles sensitive infrastructure and
 | M1 | Repository scaffold, config, database, job system, API foundation, dashboard shell | Complete |
 | M2 | FaultSeg download/validation, YOLOv8n training, evaluation, ONNX export/parity | Complete |
 | M3 | Calibration sets, quantization configs, ONNX inspection, SiMa handoff scripts, mock compile | Complete (local) |
-| M4 | Desktop benchmarks, result import, comparison UI, provenance enforcement | Pending |
+| M4 | Desktop benchmarks, result import, comparison UI, provenance enforcement | Complete (local) |
 | M5 | Reports, runbooks, tests, final verification, git push | Pending |
 
 ### M0 completion notes
@@ -1188,20 +1221,31 @@ ATLAS-Q is a local development tool, but it handles sensitive infrastructure and
 - Local suite: 28 tests pass; Ruff passes; dashboard production build passes.
 - No SiMa compile, MPK, or hardware benchmark has been claimed.
 
+### M4 completion notes
+
+- Added a model-only desktop benchmark harness for ONNX Runtime and PyTorch with warmup, configurable iterations, batch size, threads, and NHWC calibration-tensor input.
+- Bundles always report `measured_desktop`; power stays `unavailable` and accuracy stays `not_measured` unless separately evidenced.
+- Added the versioned `atlasq.result_bundle/v1` schema with strict provenance rules, raw latency samples, attestation, canonical hashing, and duplicate detection.
+- `measured_hardware` import is gated on SiMa device identity, on-device attestation, exact command, log SHA256, SDK version, and runtime version.
+- Added idempotent workspace sync for datasets, model artifacts, calibration manifests, quantization configs, compile records, and result bundles.
+- Added calibration, quantization, compilation, benchmark, experiment, and result-import API routes plus startup sync.
+- Added Alembic migration `b7c1d2e4f5a6` for `calibration_sets`, `quantization_runs`, and `compilation_runs`.
+- Dashboard pages for Models, Calibration, Quantization, Compilation, Benchmarks, and Experiments now consume real records and enforce provenance in their presentation.
+- Local suite: 67 tests pass; Ruff passes; dashboard production build passes.
+- No SiMa compile, MPK, or hardware benchmark has been claimed. ONNX Runtime on this workstation exposes only CPU and Azure providers; PyTorch CUDA remains available.
+
 ---
 
 ## 21. What Happens Next
 
 ### Immediate next step
 
-Start **M4 Desktop Benchmarks and Result Import**:
+Start **M5 Reports, Runbooks, and Final Verification**:
 
-1. Add a repeatable desktop benchmark harness for PyTorch and ONNX Runtime.
-2. Register the existing FaultSeg baseline and calibration metadata in the database/API.
-3. Define a result-bundle schema and enforce provenance during import.
-4. Wire the Calibration, Quantization, Compilation, and Benchmarks dashboard pages to real records.
-5. Compare INT8 calibration variants once real SiMa results are returned.
-6. Initialize git, commit the source plus selected handoff artifacts, and push after approval.
+1. Add report exports (JSON, CSV, Markdown, HTML) that carry provenance and limitations.
+2. Write handoff and operations runbooks for the SiMa host.
+3. Extend tests to cover exports and the remaining dashboard surfaces.
+4. Run the full verification gate and push the final branch state.
 
 ### After local build
 
@@ -1233,7 +1277,8 @@ The user clones the repository onto the SiMa build host and runs the read-only a
 | Graph cut | Deferred; not required for baseline (no NMS in graph) | Yes, if the compiler rejects head ops |
 | SiMa remote adapter | Disabled | Yes, before enabling |
 | Code license | TBD | Yes |
-| Desktop benchmark scope | Model-only and pipeline | No |
+| Desktop benchmark scope | Model-only (harness) ; pipeline stages planned | No |
+| Result bundle schema | `atlasq.result_bundle/v1`, canonical SHA256 dedupe | Yes, on schema-breaking changes |
 
 ---
 
@@ -1274,4 +1319,4 @@ The user clones the repository onto the SiMa build host and runs the read-only a
 
 ## Status Summary
 
-ATLAS-Q now has a working M1 foundation, a measured M2 desktop baseline, and a locally complete M3 handoff package: prepared FaultSeg data, a trained YOLOv8n checkpoint, verified ONNX export, recorded metrics, calibration sets A/B/C with NHWC tensors, quantization request configs, ONNX inspection, and safe SiMa audit/compile/benchmark wrappers. The next concrete deliverable is M4 desktop benchmarking and result import. No SiMa performance claims will be made until real measurements are imported from the target hardware.
+ATLAS-Q now has a working M1 foundation, a measured M2 desktop baseline, a locally complete M3 handoff package, and a locally complete M4 evidence pipeline: prepared FaultSeg data, a trained YOLOv8n checkpoint, verified ONNX export, calibration sets A/B/C with NHWC tensors, quantization request configs, ONNX inspection, safe SiMa audit/compile/benchmark wrappers, a repeatable desktop benchmark harness, a versioned result-bundle schema with enforced provenance, idempotent workspace sync, result import, and dashboard pages for models, calibration, quantization, compilation, benchmarks, and experiments. The next concrete deliverable is M5 reporting, runbooks, and final verification. No SiMa performance claims will be made until real measurements are imported from the target hardware.

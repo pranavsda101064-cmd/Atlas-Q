@@ -10,8 +10,11 @@ import psutil
 from fastapi import APIRouter, Request
 
 from atlasq import __version__
+from atlasq.benchmarks.registry import sync_workspace
 from atlasq.config import Settings
 from atlasq.hardware import build_adapters
+from backend.app.deps import DbSession, SettingsDep
+from backend.app.schemas import SyncResponse
 
 router = APIRouter(tags=["system"])
 
@@ -48,3 +51,9 @@ def system_info(request: Request) -> dict[str, Any]:
         "sima_remote_enabled": settings.sima_remote_enabled,
         "hardware": [adapter.to_dict() for adapter in adapters],
     }
+
+
+@router.post("/api/system/sync", response_model=SyncResponse)
+def sync_artifacts(db: DbSession, settings: SettingsDep) -> dict[str, Any]:
+    """Re-scan committed manifests/configs/result bundles into the database."""
+    return sync_workspace(db, artifact_root=settings.artifact_root)

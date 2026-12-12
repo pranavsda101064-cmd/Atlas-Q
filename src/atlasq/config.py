@@ -36,6 +36,7 @@ class Settings(BaseSettings):
     sima_devkit_host: str | None = None
 
     default_page_size: int = Field(default=50, ge=1, le=500)
+    sync_on_startup: bool = True
 
     @property
     def cors_origin_list(self) -> list[str]:

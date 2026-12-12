@@ -2,30 +2,22 @@ import { Route, Routes } from "react-router-dom";
 
 import Layout from "./components/Layout";
 import { PlaceholderPage } from "./components/PlaceholderPage";
+import Benchmarks from "./pages/Benchmarks";
+import Calibration from "./pages/Calibration";
+import Compilation from "./pages/Compilation";
 import Datasets from "./pages/Datasets";
+import Experiments from "./pages/Experiments";
 import Hardware from "./pages/Hardware";
+import Models from "./pages/Models";
 import Overview from "./pages/Overview";
+import Quantization from "./pages/Quantization";
 
 export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Overview />} />
-        <Route
-          path="models"
-          element={
-            <PlaceholderPage
-              title="Models"
-              description="Register PyTorch checkpoints, ONNX files, and compiled artifacts with hashes and metadata."
-              items={[
-                "YOLOv8n checkpoint registry",
-                "ONNX opset 17 export",
-                "PyTorch/ONNX parity checks",
-                "Model hash and size tracking",
-              ]}
-            />
-          }
-        />
+        <Route path="models" element={<Models />} />
         <Route path="datasets" element={<Datasets />} />
         <Route
           path="training"
@@ -42,51 +34,9 @@ export default function App() {
             />
           }
         />
-        <Route
-          path="calibration"
-          element={
-            <PlaceholderPage
-              title="Calibration"
-              description="Build calibration sets A/B/C and export NHWC-ready artifacts for SiMa quantization."
-              items={[
-                "Stratified random calibration set",
-                "Defect-heavy calibration set",
-                "Lighting/domain-shift calibration set",
-                "NHWC layout and MSE/minmax/entropy methods",
-              ]}
-            />
-          }
-        />
-        <Route
-          path="quantization"
-          element={
-            <PlaceholderPage
-              title="Quantization"
-              description="Prepare INT8, BF16, and mixed-precision experiment configurations without fabricating SiMa results."
-              items={[
-                "INT8 primary target",
-                "BF16 preview configuration",
-                "Mixed precision guarded by compiler support",
-                "Accuracy and artifact-size comparison",
-              ]}
-            />
-          }
-        />
-        <Route
-          path="compilation"
-          element={
-            <PlaceholderPage
-              title="Compilation"
-              description="Track SiMa compile jobs, compiler logs, graph-cut variants, and MPK artifacts."
-              items={[
-                "Palette/ModelSDK version tracking",
-                "YOLO graph inspection and optional head cut",
-                "MPK artifact hash and logs",
-                "Compile status without fake success claims",
-              ]}
-            />
-          }
-        />
+        <Route path="calibration" element={<Calibration />} />
+        <Route path="quantization" element={<Quantization />} />
+        <Route path="compilation" element={<Compilation />} />
         <Route
           path="deployment"
           element={
@@ -102,36 +52,8 @@ export default function App() {
             />
           }
         />
-        <Route
-          path="benchmarks"
-          element={
-            <PlaceholderPage
-              title="Benchmarks"
-              description="Compare model-only and full-pipeline latency, throughput, memory, and telemetry-backed power."
-              items={[
-                "p50, p95, p99 latency",
-                "FPS and throughput",
-                "Model-only vs full pipeline",
-                "Power/energy only with valid telemetry",
-              ]}
-            />
-          }
-        />
-        <Route
-          path="experiments"
-          element={
-            <PlaceholderPage
-              title="Experiments"
-              description="Compare precision modes, calibration strategies, desktop references, and imported hardware results."
-              items={[
-                "Side-by-side accuracy comparison",
-                "Latency and throughput comparison",
-                "Provenance-aware charts",
-                "Reproducibility manifest diff",
-              ]}
-            />
-          }
-        />
+        <Route path="benchmarks" element={<Benchmarks />} />
+        <Route path="experiments" element={<Experiments />} />
         <Route
           path="reports"
           element={

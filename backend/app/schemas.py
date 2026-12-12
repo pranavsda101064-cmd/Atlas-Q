@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class ORMModel(BaseModel):
@@ -96,3 +96,100 @@ class HardwareAuditOut(BaseModel):
     provenance: str
     checks: dict[str, Any]
     notes: list[str]
+
+
+class CalibrationSetOut(ORMModel):
+    id: str
+    name: str
+    method: str
+    seed: int
+    image_count: int
+    defect_boxes: int
+    images_with_defects: int
+    layout: str
+    tensor_shape: list[int]
+    tensor_dtype: str
+    selection_sha256: str | None
+    tensor_sha256: str | None
+    manifest_path: str
+    manifest_json: dict[str, Any]
+    created_at: datetime
+
+
+class QuantizationRunOut(ORMModel):
+    id: str
+    name: str
+    precision: str
+    calibration_set: str | None
+    method: str | None
+    status: str
+    provenance: str
+    target: str
+    config_path: str
+    config_sha256: str | None
+    config_json: dict[str, Any]
+    created_at: datetime
+
+
+class CompilationRunOut(ORMModel):
+    id: str
+    name: str
+    config_path: str
+    status: str
+    provenance: str
+    target: str
+    mpk_path: str | None
+    mpk_sha256: str | None
+    command: str | None
+    log_path: str | None
+    request_json: dict[str, Any]
+    created_at: datetime
+
+
+class BenchmarkRunOut(ORMModel):
+    id: str
+    experiment_id: str | None
+    device: str
+    runtime: str
+    provenance: str
+    metrics_json: dict[str, Any]
+    raw_json: dict[str, Any]
+    created_at: datetime
+
+
+class ExperimentOut(ORMModel):
+    id: str
+    name: str
+    model_id: str | None
+    dataset_id: str | None
+    precision: str
+    calibration_method: str | None
+    provenance: str
+    config_json: dict[str, Any]
+    created_at: datetime
+
+
+class ResultImportRequest(BaseModel):
+    bundle: dict[str, Any] | None = None
+    path: str | None = None
+
+    @model_validator(mode="after")
+    def _one_source(self) -> ResultImportRequest:
+        if bool(self.bundle) == bool(self.path):
+            raise ValueError("provide exactly one of 'bundle' or 'path'")
+        return self
+
+
+class ResultImportResponse(BaseModel):
+    imported: bool
+    bundle_sha256: str
+    run: BenchmarkRunOut
+
+
+class SyncResponse(BaseModel):
+    workspace: str
+    artifact_root: str
+    config_root: str
+    counts: dict[str, int]
+    warnings: list[str]
+

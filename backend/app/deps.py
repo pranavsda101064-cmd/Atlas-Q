@@ -8,10 +8,10 @@ from typing import TYPE_CHECKING, Annotated
 from fastapi import Depends, Request
 from sqlalchemy.orm import Session
 
+from atlasq.config import Settings
 from atlasq.jobs import JobManager
 
 if TYPE_CHECKING:
-    from atlasq.config import Settings
     from atlasq.db import Database
 
 
@@ -31,3 +31,4 @@ def get_job_manager(request: Request) -> JobManager:
 
 DbSession = Annotated[Session, Depends(get_db)]
 JobManagerDep = Annotated[JobManager, Depends(get_job_manager)]
+SettingsDep = Annotated[Settings, Depends(get_app_settings)]

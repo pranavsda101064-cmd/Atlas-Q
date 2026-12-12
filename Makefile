@@ -1,4 +1,4 @@
-.PHONY: install serve test lint format web build-web data train eval export verify-onnx eval-onnx calibration quant-configs inspect-onnx sima-audit sima-setup sima-compile-dry sima-mock sima-collect
+.PHONY: install serve test lint format web build-web data train eval export verify-onnx eval-onnx calibration quant-configs inspect-onnx sima-audit sima-setup sima-compile-dry sima-mock sima-collect benchmark-desktop benchmark-import sync
 
 install:
 	python -m pip install -e ".[dev]"
@@ -62,3 +62,12 @@ sima-mock:
 
 sima-collect:
 	python scripts/sima/40_collect_results.py
+
+benchmark-desktop:
+	python scripts/benchmarks/run_desktop_benchmark.py --model artifacts/models/faultseg_yolov8n.onnx --runtime onnxruntime --device cpu --iterations 100 --register
+
+benchmark-import:
+	python scripts/benchmarks/import_result.py "$(BUNDLE)"
+
+sync:
+	python scripts/benchmarks/sync_workspace.py

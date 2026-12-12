@@ -91,3 +91,177 @@ export interface Job {
   finished_at: string | null;
   updated_at: string;
 }
+
+export interface CalibrationSet {
+  id: string;
+  name: string;
+  method: string;
+  seed: number;
+  image_count: number;
+  defect_boxes: number;
+  images_with_defects: number;
+  layout: string;
+  tensor_shape: number[];
+  tensor_dtype: string;
+  selection_sha256: string | null;
+  tensor_sha256: string | null;
+  manifest_path: string;
+  manifest_json: Record<string, unknown>;
+  created_at: string;
+}
+
+export interface QuantizationRun {
+  id: string;
+  name: string;
+  precision: string;
+  calibration_set: string | null;
+  method: string | null;
+  status: string;
+  provenance: string;
+  target: string;
+  config_path: string;
+  config_sha256: string | null;
+  config_json: Record<string, unknown>;
+  created_at: string;
+}
+
+export interface CompilationRun {
+  id: string;
+  name: string;
+  config_path: string;
+  status: string;
+  provenance: string;
+  target: string;
+  mpk_path: string | null;
+  mpk_sha256: string | null;
+  command: string | null;
+  log_path: string | null;
+  request_json: Record<string, unknown>;
+  created_at: string;
+}
+
+export interface LatencyMetrics {
+  count: number;
+  min_ms: number | null;
+  max_ms: number | null;
+  mean_ms: number | null;
+  std_ms: number | null;
+  p50_ms: number | null;
+  p95_ms: number | null;
+  p99_ms: number | null;
+}
+
+export interface BenchmarkBundle {
+  schema_version: string;
+  run_id: string;
+  created_at: string;
+  provenance: string;
+  experiment: string;
+  precision: string;
+  device: {
+    name: string;
+    kind: string;
+    platform: string;
+    os: string;
+    accelerator: string;
+  };
+  runtime: string;
+  runtime_version: string;
+  model: {
+    name: string;
+    path: string;
+    format: string;
+    sha256: string | null;
+    size_bytes: number | null;
+    opset: number | null;
+  };
+  input: Record<string, unknown>;
+  config: Record<string, unknown>;
+  latency: LatencyMetrics & { samples_ms: number[] };
+  throughput: {
+    fps: number | null;
+    inferences_per_second: number | null;
+    batch_size: number;
+  };
+  stages_ms?: Record<string, number | null>;
+  memory: Record<string, unknown>;
+  power: {
+    status: string;
+    watts: number | null;
+    source: string | null;
+    note?: string | null;
+  };
+  accuracy: {
+    status: string;
+    metrics: Record<string, unknown>;
+    source?: string | null;
+    note?: string | null;
+  };
+  limitations: string[];
+  notes: string[];
+  bundle_sha256?: string;
+}
+
+export interface BenchmarkRun {
+  id: string;
+  experiment_id: string | null;
+  device: string;
+  runtime: string;
+  provenance: string;
+  metrics_json: {
+    latency?: LatencyMetrics;
+    throughput?: { fps: number | null; inferences_per_second: number | null; batch_size: number };
+    stages_ms?: Record<string, number | null>;
+    power?: { status: string; watts: number | null; source: string | null };
+    accuracy?: { status: string; metrics: Record<string, unknown> };
+    memory?: Record<string, unknown>;
+    bundle_sha256?: string;
+    limitations?: string[];
+  };
+  raw_json: BenchmarkBundle;
+  created_at: string;
+}
+
+export interface Experiment {
+  id: string;
+  name: string;
+  model_id: string | null;
+  dataset_id: string | null;
+  precision: string;
+  calibration_method: string | null;
+  provenance: string;
+  config_json: Record<string, unknown>;
+  created_at: string;
+}
+
+export interface CompilationInspection {
+  status: string;
+  reason?: string;
+  path?: string;
+  onnx?: string;
+  onnx_sha256?: string;
+  ir_version?: number;
+  opsets?: { domain: string; version: number }[];
+  inputs?: { name: string; shape: number[]; dtype: string }[];
+  outputs?: { name: string; shape: number[]; dtype: string }[];
+  node_count?: number;
+  initializer_count?: number;
+  op_counts?: Record<string, number>;
+  watched_ops?: Record<string, number>;
+}
+
+export interface ResultImportResponse {
+  imported: boolean;
+  bundle_sha256: string;
+  run: BenchmarkRun;
+}
+
+export interface SyncReport {
+  workspace: string;
+  artifact_root: string;
+  config_root: string;
+  counts: Record<string, number>;
+  warnings: string[];
+  error?: string;
+}
+
