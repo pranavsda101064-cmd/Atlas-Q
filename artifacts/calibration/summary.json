@@ -1,0 +1,34 @@
+{
+  "source": "data/faultseg/detection/train/images",
+  "dataset_size": 803,
+  "size": 100,
+  "seed": 42,
+  "imgsz": 640,
+  "dtype": "uint8",
+  "sets": {
+    "calibration_a": {
+      "method": "deterministic random stratified by defect presence",
+      "images": 100,
+      "defect_boxes": 218,
+      "images_with_defects": 84,
+      "selection_sha256": "35081aa0d2c02350fd7ba64a8236b6adfb722844ee1cc70ceadc4a7661e0bc58",
+      "tensor_sha256": "1f784da5db3feda954d3bf72dba328775a6a31806f95a63172993375c5ad401a"
+    },
+    "calibration_b": {
+      "method": "defect-heavy weighted by Cracks, Discoloration, and Shelling boxes",
+      "images": 100,
+      "defect_boxes": 543,
+      "images_with_defects": 100,
+      "selection_sha256": "c89ea95894d8ed0f3fb76c031e3ac768d3cdd67e9507ea9c6741ad0739938ccf",
+      "tensor_sha256": "56ea5573561ec239aeb98d7ea29e58e134d50ad5ff26e8f99c122487eaaa34e5"
+    },
+    "calibration_c": {
+      "method": "brightness/contrast stratified domain-shift sample",
+      "images": 100,
+      "defect_boxes": 198,
+      "images_with_defects": 90,
+      "selection_sha256": "274b4aa78f529d5bd6ea6d13798a763792c6d53686f4763fcc7995d439e93bca",
+      "tensor_sha256": "bbd7283a92d0d98152cb1edb64afab95c605a8151793557e4ac72e2b7a2a3727"
+    }
+  }
+}

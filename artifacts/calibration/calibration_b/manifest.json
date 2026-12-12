@@ -1,0 +1,1353 @@
+{
+  "name": "calibration_b",
+  "method": "defect-heavy weighted by Cracks, Discoloration, and Shelling boxes",
+  "seed": 42,
+  "source_root": "data/faultseg/detection/train/images",
+  "classes": [
+    "Cracks-Scratches",
+    "Discoloration",
+    "Shelling",
+    "Wheel"
+  ],
+  "selection_size": 100,
+  "dataset_size": 803,
+  "selection_sha256": "c89ea95894d8ed0f3fb76c031e3ac768d3cdd67e9507ea9c6741ad0739938ccf",
+  "images": [
+    {
+      "name": "frame1517_jpg.rf.0037d461dc4007a000578fb26ce60952.jpg",
+      "sha256": "28263aa8e435ee5685769ade1979948579bf98f5d9923da133e999775695ae35",
+      "class_counts": {
+        "Cracks-Scratches": 4,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 8,
+      "brightness": 71.4351,
+      "contrast": 61.0866
+    },
+    {
+      "name": "frame1517_jpg.rf.156faaaf0458ece4350d82dcacd15df2.jpg",
+      "sha256": "6cd4e474b12843172ca24a3e9f3f932f0e7d68e7380c94f89cc7ba2698d73cb4",
+      "class_counts": {
+        "Cracks-Scratches": 4,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 8,
+      "brightness": 53.1431,
+      "contrast": 61.9978
+    },
+    {
+      "name": "frame1517_jpg.rf.1df72a51b0da9310d0072c4cfc54485b.jpg",
+      "sha256": "c990236cc2fd8ba680ddaefa4fa9cb534dea467fa78b2e894d444f6b0b24b554",
+      "class_counts": {
+        "Cracks-Scratches": 4,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 8,
+      "brightness": 67.4312,
+      "contrast": 61.8924
+    },
+    {
+      "name": "frame1517_jpg.rf.6434d907d8058e8e5809535077776ee3.jpg",
+      "sha256": "0fabc35dc825f3171001e5081831847f9e487959c345380966b8068694c7c5a2",
+      "class_counts": {
+        "Cracks-Scratches": 4,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 8,
+      "brightness": 53.1833,
+      "contrast": 62.0757
+    },
+    {
+      "name": "frame1517_jpg.rf.8cbefa4aea5409125104434dac417bc2.jpg",
+      "sha256": "def5c9bd0d26d25ec81837d2c2642b15bdf42d01e0fea677feab5510096a2c45",
+      "class_counts": {
+        "Cracks-Scratches": 4,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 8,
+      "brightness": 69.8743,
+      "contrast": 64.5023
+    },
+    {
+      "name": "frame1517_jpg.rf.903d10aff4516a69faf64c015e6df40c.jpg",
+      "sha256": "b8352b4a098548793fec3b3a50588365c32a6464f647d5f993e2c45574ff0d68",
+      "class_counts": {
+        "Cracks-Scratches": 4,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 8,
+      "brightness": 64.2029,
+      "contrast": 61.4605
+    },
+    {
+      "name": "frame1517_jpg.rf.99ba8486883a579a9b3341251cee9724.jpg",
+      "sha256": "be85ba11edf0c4a22ef3aed9d7a9fcea73a8ef2e6a20f50b9ec1a49929567de6",
+      "class_counts": {
+        "Cracks-Scratches": 4,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 8,
+      "brightness": 58.2976,
+      "contrast": 63.2119
+    },
+    {
+      "name": "frame1517_jpg.rf.bdb91c2281c49db0d5fb17893282fa6c.jpg",
+      "sha256": "9de9960d0581408f8e6d9cbb16b62cabc051c43fba7d6bfc7ebd3193b3573d76",
+      "class_counts": {
+        "Cracks-Scratches": 4,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 8,
+      "brightness": 70.7075,
+      "contrast": 63.4997
+    },
+    {
+      "name": "frame1517_jpg.rf.c057fd35fba04514eb50a810cc5ecc34.jpg",
+      "sha256": "147f5d14a21ff1f5f3ac04d07e4f902f6865f0aef4f02c7db94a3535abfc1c4d",
+      "class_counts": {
+        "Cracks-Scratches": 4,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 8,
+      "brightness": 73.5969,
+      "contrast": 63.1915
+    },
+    {
+      "name": "frame1518_jpg.rf.2e20df249e4f74f11c316206f1295253.jpg",
+      "sha256": "96e279126cd5aa2578114e0df38beb40671c12f50a1b1ee72e44099d19027b38",
+      "class_counts": {
+        "Cracks-Scratches": 4,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 8,
+      "brightness": 51.7939,
+      "contrast": 60.2766
+    },
+    {
+      "name": "frame1518_jpg.rf.42b01fe7e29292caf69d2228b4e3da27.jpg",
+      "sha256": "7a267ac23357f90b31330bd4dc10108625d258ccd739fb22a611f8ee0ef673c8",
+      "class_counts": {
+        "Cracks-Scratches": 4,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 8,
+      "brightness": 53.1941,
+      "contrast": 59.7444
+    },
+    {
+      "name": "frame1518_jpg.rf.61f5efd4d33d3a6545c03793e1340a14.jpg",
+      "sha256": "ccf05ec9d2f18af5fcf11adfa0d0ff5baa44b81543b6107f85a617a724ae6368",
+      "class_counts": {
+        "Cracks-Scratches": 4,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 8,
+      "brightness": 67.7302,
+      "contrast": 58.5364
+    },
+    {
+      "name": "frame1518_jpg.rf.6f02f6d761125643fc59a9e35b32e80b.jpg",
+      "sha256": "75a3183fb05148a7da73e580a9eef4fccd779a2418a6e80725c21a875ab176a2",
+      "class_counts": {
+        "Cracks-Scratches": 4,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 8,
+      "brightness": 70.1238,
+      "contrast": 64.1342
+    },
+    {
+      "name": "frame1518_jpg.rf.880d770ca4d0eb2e2323f0e6dc783ee8.jpg",
+      "sha256": "78d709df95abdc103b970cca939bf1ef908b7353fef654ce654ad7507dde198c",
+      "class_counts": {
+        "Cracks-Scratches": 4,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 8,
+      "brightness": 55.5715,
+      "contrast": 59.5453
+    },
+    {
+      "name": "frame1518_jpg.rf.bdd62594a1c96d95e85d89e9b80447eb.jpg",
+      "sha256": "bda31ece6a467b7e4918152b138ca72e7a5747c9f3e6c92c08b0db73baf53541",
+      "class_counts": {
+        "Cracks-Scratches": 4,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 8,
+      "brightness": 62.8704,
+      "contrast": 60.7754
+    },
+    {
+      "name": "frame1518_jpg.rf.c4b9dc326d7457907d212a9ab7853910.jpg",
+      "sha256": "b58c1c4d7335ca330fbdde3665e133eb2f52fbdcd9562922a37cdb2f93424157",
+      "class_counts": {
+        "Cracks-Scratches": 4,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 8,
+      "brightness": 72.5933,
+      "contrast": 61.9952
+    },
+    {
+      "name": "frame1518_jpg.rf.e400d468f1215a74499bfae8f3555d1a.jpg",
+      "sha256": "b0cb0021851d7d3c9bdc6538fab30b9cec9dc11c33d408ef788dcfe993a22a36",
+      "class_counts": {
+        "Cracks-Scratches": 4,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 8,
+      "brightness": 65.093,
+      "contrast": 64.1364
+    },
+    {
+      "name": "frame1503_jpg.rf.20fe530d286229761743de45a1330736.jpg",
+      "sha256": "85a09cf4e1e7647b605234d979acd4256b9e09cd5e4a2465e81496ab8d3b90e9",
+      "class_counts": {
+        "Cracks-Scratches": 1,
+        "Discoloration": 3,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 6,
+      "brightness": 59.0376,
+      "contrast": 56.433
+    },
+    {
+      "name": "frame1503_jpg.rf.24a789ab8209a098fece3b7534084397.jpg",
+      "sha256": "7fdf1958065539e22c0740842d7942437fb7b8e93ae18ce8861925b57f28ac6a",
+      "class_counts": {
+        "Cracks-Scratches": 1,
+        "Discoloration": 3,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 6,
+      "brightness": 61.5967,
+      "contrast": 58.1782
+    },
+    {
+      "name": "frame1503_jpg.rf.576ba64723392ce05449770981bb5384.jpg",
+      "sha256": "25616efd4ba33f576b5f5d836338d3472d53d2921d359389db0570171852a32e",
+      "class_counts": {
+        "Cracks-Scratches": 1,
+        "Discoloration": 3,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 6,
+      "brightness": 53.7454,
+      "contrast": 57.5767
+    },
+    {
+      "name": "frame1503_jpg.rf.620ea39a83263b2f7acd79d80493efdc.jpg",
+      "sha256": "c00cbde07688339a4745f47ce0e7bb63579ab8584fcb953257e37d66d5104abb",
+      "class_counts": {
+        "Cracks-Scratches": 1,
+        "Discoloration": 3,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 6,
+      "brightness": 50.0989,
+      "contrast": 58.4102
+    },
+    {
+      "name": "frame1503_jpg.rf.7959207db9668c063c7de9387ec9823c.jpg",
+      "sha256": "545ce7454fcae3377b602ba0c0fb978a416ea9e5acf1ac71c446bbc02cb1a9f6",
+      "class_counts": {
+        "Cracks-Scratches": 1,
+        "Discoloration": 3,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 6,
+      "brightness": 57.9827,
+      "contrast": 56.3777
+    },
+    {
+      "name": "frame1503_jpg.rf.8ff8ace186f8da42745ada74fd67b8c0.jpg",
+      "sha256": "052bde70ec47802f2676fe7312ea1813e1f763ef73c32b9b062a76607febaaee",
+      "class_counts": {
+        "Cracks-Scratches": 1,
+        "Discoloration": 3,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 6,
+      "brightness": 61.3906,
+      "contrast": 59.0073
+    },
+    {
+      "name": "frame1503_jpg.rf.aed095c006e95eabfd9d7f625c00d71b.jpg",
+      "sha256": "2d62b980a9e9524ab902000ffc3cdbca2740ba9a8b4cdf8bbe2af428f5989905",
+      "class_counts": {
+        "Cracks-Scratches": 1,
+        "Discoloration": 3,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 6,
+      "brightness": 57.7815,
+      "contrast": 57.3422
+    },
+    {
+      "name": "frame1503_jpg.rf.df734b40835928b7397ff7fd38eb02da.jpg",
+      "sha256": "54bfc545b2ab842af2708d709e59db4878eef99bc33e1fcf3043cb74cb3b2785",
+      "class_counts": {
+        "Cracks-Scratches": 1,
+        "Discoloration": 3,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 6,
+      "brightness": 60.7402,
+      "contrast": 56.2324
+    },
+    {
+      "name": "frame1503_jpg.rf.f4cbeae92991d9c89ac980d961b4b363.jpg",
+      "sha256": "d294814230b94c5754962c817e6f656eab3161a5748631b29216d083335ad1a2",
+      "class_counts": {
+        "Cracks-Scratches": 1,
+        "Discoloration": 3,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 6,
+      "brightness": 50.3921,
+      "contrast": 57.4387
+    },
+    {
+      "name": "frame1505_jpg.rf.2be66ec92a6439beb750c437b848e4a3.jpg",
+      "sha256": "94b148ee60967dd7acf23136c2785134d66f5fa62aa0c1e5754501ae4faef5c8",
+      "class_counts": {
+        "Cracks-Scratches": 1,
+        "Discoloration": 3,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 6,
+      "brightness": 62.9946,
+      "contrast": 55.1673
+    },
+    {
+      "name": "frame1505_jpg.rf.61ec14c37f009894eb070e86430bcfc4.jpg",
+      "sha256": "892957dfecbf3653859c43f858e856fa6d4da42cf9338bfc0c11dbcc64290fdd",
+      "class_counts": {
+        "Cracks-Scratches": 1,
+        "Discoloration": 3,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 6,
+      "brightness": 59.0593,
+      "contrast": 55.2187
+    },
+    {
+      "name": "frame1505_jpg.rf.64b969e8cc57dd6c1fee2cf96fe109e7.jpg",
+      "sha256": "716e39a123fbe1dc1acd2a2284672133b72c3767a06743066ddac5d63c3e3398",
+      "class_counts": {
+        "Cracks-Scratches": 1,
+        "Discoloration": 3,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 6,
+      "brightness": 62.9463,
+      "contrast": 56.1135
+    },
+    {
+      "name": "frame1505_jpg.rf.71c2ea9d528ac0bb70abbb630e9b79c1.jpg",
+      "sha256": "3e551238d9ff383c702f0ec78084cb02d1f3bf77df3af9aa79c0b5d26c689ac5",
+      "class_counts": {
+        "Cracks-Scratches": 1,
+        "Discoloration": 3,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 6,
+      "brightness": 60.9348,
+      "contrast": 58.0737
+    },
+    {
+      "name": "frame1505_jpg.rf.7af86cf6333fc1e7bf29a2a6f3ff00d9.jpg",
+      "sha256": "27e58643ffd9963e7f5b3067ce118ee133c0016bfb78db79906adcd3331aa190",
+      "class_counts": {
+        "Cracks-Scratches": 1,
+        "Discoloration": 3,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 6,
+      "brightness": 58.179,
+      "contrast": 55.4167
+    },
+    {
+      "name": "frame1505_jpg.rf.829dc99b17243c758309256280f13ed0.jpg",
+      "sha256": "4afea68051a8dfe9c9265f29eb1b22d8005880d6f7ce0e7532227af7bb63e697",
+      "class_counts": {
+        "Cracks-Scratches": 1,
+        "Discoloration": 3,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 6,
+      "brightness": 59.0427,
+      "contrast": 55.9911
+    },
+    {
+      "name": "frame1505_jpg.rf.a4aae779a90ce45cb8654053cb55f97c.jpg",
+      "sha256": "eb21bf4b7b69ba030413cd046abc381099e998be03d5672e407442a4fb981d59",
+      "class_counts": {
+        "Cracks-Scratches": 1,
+        "Discoloration": 3,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 6,
+      "brightness": 66.9165,
+      "contrast": 56.8999
+    },
+    {
+      "name": "frame1505_jpg.rf.bf655cbdcfde30b557ddaeb72e60e520.jpg",
+      "sha256": "199bfdba6a37392d2047b69eea8eff2394a701de4bd8afba10039d7d6c9adb72",
+      "class_counts": {
+        "Cracks-Scratches": 1,
+        "Discoloration": 3,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 6,
+      "brightness": 59.4119,
+      "contrast": 54.1968
+    },
+    {
+      "name": "frame1505_jpg.rf.fe813dfc0d1d76b83abb57e1521aa0af.jpg",
+      "sha256": "e42c6a6e928d4a91c105a8fa8afea2ac8ddc83d14cbde32aba02fb21f484b06b",
+      "class_counts": {
+        "Cracks-Scratches": 1,
+        "Discoloration": 3,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 6,
+      "brightness": 51.1536,
+      "contrast": 53.6785
+    },
+    {
+      "name": "frame1501_jpg.rf.0a74c103b49ff55598ff38febd944c7c.jpg",
+      "sha256": "9f2ac02b34e28cbb8d3878ecba957f776ae3820675757bb7774046fa37a13eb6",
+      "class_counts": {
+        "Cracks-Scratches": 1,
+        "Discoloration": 3,
+        "Shelling": 1,
+        "Wheel": 1
+      },
+      "defect_count": 5,
+      "brightness": 50.4272,
+      "contrast": 63.1666
+    },
+    {
+      "name": "frame1501_jpg.rf.389ff85f483a9acd030a2f1672645d11.jpg",
+      "sha256": "f54fe914873b8d6a4a049fed80fd8610f98a9fd7276806e0557c07a2862cb08b",
+      "class_counts": {
+        "Cracks-Scratches": 1,
+        "Discoloration": 3,
+        "Shelling": 1,
+        "Wheel": 1
+      },
+      "defect_count": 5,
+      "brightness": 63.9126,
+      "contrast": 61.9379
+    },
+    {
+      "name": "frame1501_jpg.rf.4f2bc7e3de6ba2d78ce4f2b3b86896f3.jpg",
+      "sha256": "7e98d0f692ee24d8af589c34ae3245a13b44a27d61f625b2215e4a7437aee5da",
+      "class_counts": {
+        "Cracks-Scratches": 1,
+        "Discoloration": 3,
+        "Shelling": 1,
+        "Wheel": 1
+      },
+      "defect_count": 5,
+      "brightness": 65.5549,
+      "contrast": 62.2478
+    },
+    {
+      "name": "frame1501_jpg.rf.be11e8f1d2beb2735d884e154391118d.jpg",
+      "sha256": "61a271954766dd06c8f7f162b3e2cb6bd060d47715d1210623f02f567a29290b",
+      "class_counts": {
+        "Cracks-Scratches": 1,
+        "Discoloration": 3,
+        "Shelling": 1,
+        "Wheel": 1
+      },
+      "defect_count": 5,
+      "brightness": 42.877,
+      "contrast": 58.3729
+    },
+    {
+      "name": "frame1501_jpg.rf.c6a03c211eff7b1a8cb410870cd36679.jpg",
+      "sha256": "b70281e0c880a2e787c4df48916dee28266c49b060e41ef137b037ddb4487910",
+      "class_counts": {
+        "Cracks-Scratches": 1,
+        "Discoloration": 3,
+        "Shelling": 1,
+        "Wheel": 1
+      },
+      "defect_count": 5,
+      "brightness": 44.3708,
+      "contrast": 58.7337
+    },
+    {
+      "name": "frame1501_jpg.rf.d0686d89d879967338d700ae2a046667.jpg",
+      "sha256": "a945f9d685e821e1fe0a6dcaeb1faf9af5d998b64f2ce5182173084ee21495e5",
+      "class_counts": {
+        "Cracks-Scratches": 1,
+        "Discoloration": 3,
+        "Shelling": 1,
+        "Wheel": 1
+      },
+      "defect_count": 5,
+      "brightness": 62.0688,
+      "contrast": 60.5155
+    },
+    {
+      "name": "frame1501_jpg.rf.d7ca586bea49a906392d25b661d3b9ed.jpg",
+      "sha256": "d383c712281d28bf6950dd39c9bc7cd35c40c7b278b97196ca8909574279a691",
+      "class_counts": {
+        "Cracks-Scratches": 1,
+        "Discoloration": 3,
+        "Shelling": 1,
+        "Wheel": 1
+      },
+      "defect_count": 5,
+      "brightness": 64.0325,
+      "contrast": 63.0196
+    },
+    {
+      "name": "frame1516_jpg.rf.0f3739ec1c87b298bb42fac26084f7af.jpg",
+      "sha256": "efcc66d57368a8e83ee00c107f4a225da49e9bf1be963d2e4d906c0feca428d9",
+      "class_counts": {
+        "Cracks-Scratches": 3,
+        "Discoloration": 1,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 6,
+      "brightness": 69.937,
+      "contrast": 64.7568
+    },
+    {
+      "name": "frame1516_jpg.rf.1286b1b13e9ea44e8039a43f65704308.jpg",
+      "sha256": "13ed7463e4508425b8f475cb7295cd8a430ae7533ecf3f689cda0948169a81c4",
+      "class_counts": {
+        "Cracks-Scratches": 3,
+        "Discoloration": 1,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 6,
+      "brightness": 73.6665,
+      "contrast": 61.287
+    },
+    {
+      "name": "frame1516_jpg.rf.131a6c508f44b35772a0d2c93a49e5c9.jpg",
+      "sha256": "97dae1ec419af93771c22627ea3de05d47afc9a966d93788f31e098ead4adc6d",
+      "class_counts": {
+        "Cracks-Scratches": 3,
+        "Discoloration": 1,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 6,
+      "brightness": 58.5803,
+      "contrast": 62.179
+    },
+    {
+      "name": "frame1516_jpg.rf.6c3c82eb6a983cb13ea0c513ff644207.jpg",
+      "sha256": "3d72ba701b1b91394ff1640ae501a2371488d8e6c5127c1a567d1fc911dee74f",
+      "class_counts": {
+        "Cracks-Scratches": 3,
+        "Discoloration": 1,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 6,
+      "brightness": 63.3979,
+      "contrast": 62.4178
+    },
+    {
+      "name": "frame1516_jpg.rf.959ab91e31c1450d514fd214b15e00d8.jpg",
+      "sha256": "bed54e532ba61f4e1e97714c02cc08c186c6d2ddbe52ed645343b5032f4ba026",
+      "class_counts": {
+        "Cracks-Scratches": 3,
+        "Discoloration": 1,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 6,
+      "brightness": 68.0459,
+      "contrast": 62.6484
+    },
+    {
+      "name": "frame1516_jpg.rf.996aedff70e5313abfe1c7804ebe1dda.jpg",
+      "sha256": "34de35c1070958531287f740ee228dd611327bc2c64a1fde329171075ccdf49c",
+      "class_counts": {
+        "Cracks-Scratches": 3,
+        "Discoloration": 1,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 6,
+      "brightness": 67.1162,
+      "contrast": 63.9388
+    },
+    {
+      "name": "frame1516_jpg.rf.a0dde0ae5399077ee8f038b916997caa.jpg",
+      "sha256": "08f7a370b4880f3c5a9fbf1ac2503159798b359c3bbba2d7a86297e72cf9e952",
+      "class_counts": {
+        "Cracks-Scratches": 3,
+        "Discoloration": 1,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 6,
+      "brightness": 68.7834,
+      "contrast": 62.3253
+    },
+    {
+      "name": "frame1516_jpg.rf.db3d0746c08d9b72d6262046d4a93f86.jpg",
+      "sha256": "2966958ef9a61625183dcede92908abea9a8dfadcf687761ddcba586d810f938",
+      "class_counts": {
+        "Cracks-Scratches": 3,
+        "Discoloration": 1,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 6,
+      "brightness": 59.2307,
+      "contrast": 63.3308
+    },
+    {
+      "name": "frame1506_jpg.rf.0dfd73d33efbc0940a54beb9fab1be43.jpg",
+      "sha256": "57548097cd9a13980b70067dbdb0f68488c82a220428720f0324658e36318325",
+      "class_counts": {
+        "Cracks-Scratches": 2,
+        "Discoloration": 2,
+        "Shelling": 1,
+        "Wheel": 1
+      },
+      "defect_count": 5,
+      "brightness": 65.0862,
+      "contrast": 55.8817
+    },
+    {
+      "name": "frame1506_jpg.rf.309709fc46399c8047a534acc36342d7.jpg",
+      "sha256": "977abfc69e2fd473f43f3c70360923d7c0968ebb3ea4808084ea521d3814f8fd",
+      "class_counts": {
+        "Cracks-Scratches": 2,
+        "Discoloration": 2,
+        "Shelling": 1,
+        "Wheel": 1
+      },
+      "defect_count": 5,
+      "brightness": 55.5105,
+      "contrast": 56.9347
+    },
+    {
+      "name": "frame1506_jpg.rf.384a9187443c28261d39749209991484.jpg",
+      "sha256": "7367e3c230c6815d23219961a86e8be625e47b70596263c2a6818b21de718ffe",
+      "class_counts": {
+        "Cracks-Scratches": 2,
+        "Discoloration": 2,
+        "Shelling": 1,
+        "Wheel": 1
+      },
+      "defect_count": 5,
+      "brightness": 55.4724,
+      "contrast": 58.6725
+    },
+    {
+      "name": "frame1506_jpg.rf.45d52aeb69f21ffcafba281248563843.jpg",
+      "sha256": "9f7e9af1bca58b3a63061067564a124a6127890f8455329dd6cae40905b46a68",
+      "class_counts": {
+        "Cracks-Scratches": 2,
+        "Discoloration": 2,
+        "Shelling": 1,
+        "Wheel": 1
+      },
+      "defect_count": 5,
+      "brightness": 58.8625,
+      "contrast": 56.4194
+    },
+    {
+      "name": "frame1506_jpg.rf.956de143bd871820ee22cf909f501a82.jpg",
+      "sha256": "8bb620604bfff4d04297832db62f09ef646512d2c404131f16b9ff4edd36e674",
+      "class_counts": {
+        "Cracks-Scratches": 2,
+        "Discoloration": 2,
+        "Shelling": 1,
+        "Wheel": 1
+      },
+      "defect_count": 5,
+      "brightness": 54.457,
+      "contrast": 57.863
+    },
+    {
+      "name": "frame1506_jpg.rf.960242aae5762ef251624ee00c958de2.jpg",
+      "sha256": "0d6b6928b66bf878e9241fa132fb5bdb727f15b46040d5d326980c2c303bfff5",
+      "class_counts": {
+        "Cracks-Scratches": 2,
+        "Discoloration": 2,
+        "Shelling": 1,
+        "Wheel": 1
+      },
+      "defect_count": 5,
+      "brightness": 54.8115,
+      "contrast": 57.4199
+    },
+    {
+      "name": "frame1506_jpg.rf.a553f7ab3d2e28e71c22f17278cc431d.jpg",
+      "sha256": "c0f1ba178f0d8424b5e90fb07a236d239e8c6c4c0d648844fa5cd1f9a233ac98",
+      "class_counts": {
+        "Cracks-Scratches": 2,
+        "Discoloration": 2,
+        "Shelling": 1,
+        "Wheel": 1
+      },
+      "defect_count": 5,
+      "brightness": 57.4463,
+      "contrast": 58.0867
+    },
+    {
+      "name": "frame1506_jpg.rf.ad7ea70f2e86aa90b1d9203c947c2409.jpg",
+      "sha256": "f7d0e13dbddd47dd0bed78ecf8f5054df0aaa2ac0c699285ebec36f34ec6b800",
+      "class_counts": {
+        "Cracks-Scratches": 2,
+        "Discoloration": 2,
+        "Shelling": 1,
+        "Wheel": 1
+      },
+      "defect_count": 5,
+      "brightness": 56.2014,
+      "contrast": 56.2616
+    },
+    {
+      "name": "frame1506_jpg.rf.d1560ea4887ac27c3d2e77541e63414f.jpg",
+      "sha256": "5be3f94626e63686e7dc41646113ae56b3483bb0c33053078dac3a519e3a4de9",
+      "class_counts": {
+        "Cracks-Scratches": 2,
+        "Discoloration": 2,
+        "Shelling": 1,
+        "Wheel": 1
+      },
+      "defect_count": 5,
+      "brightness": 59.1597,
+      "contrast": 57.8489
+    },
+    {
+      "name": "frame7607_jpg.rf.22e4a83e80a0fe6806aa484e08b88fad.jpg",
+      "sha256": "68e4a08a7a447b9e3179f7e5e94ddba9d85012aabd1a50e2ef3d06792758a840",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 3,
+        "Wheel": 1
+      },
+      "defect_count": 5,
+      "brightness": 91.5005,
+      "contrast": 75.3359
+    },
+    {
+      "name": "frame7607_jpg.rf.5351c14c913dba20ced07c1d9b303da2.jpg",
+      "sha256": "e7ff285f20831fc9177c1ed099a800ef81ecdd10631f2917490301cae24c37e1",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 3,
+        "Wheel": 1
+      },
+      "defect_count": 5,
+      "brightness": 86.0781,
+      "contrast": 71.502
+    },
+    {
+      "name": "frame7607_jpg.rf.573ed4b6d064a2f00a592ddc8b25aedf.jpg",
+      "sha256": "04b6ce3aaf613b5505eaaad19379b3eea3fbd4b8aa4ffd62a7300b334b562a27",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 3,
+        "Wheel": 1
+      },
+      "defect_count": 5,
+      "brightness": 89.0945,
+      "contrast": 77.1958
+    },
+    {
+      "name": "frame7607_jpg.rf.65ae9eeb79063bc0f5a8f1c532f8f426.jpg",
+      "sha256": "8785b6ab917fda45f7750f736ba3897f40952ec1baa517ee7a9a705115a73b0d",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 3,
+        "Wheel": 1
+      },
+      "defect_count": 5,
+      "brightness": 90.0249,
+      "contrast": 75.4472
+    },
+    {
+      "name": "frame7607_jpg.rf.8e3c3022c8953789e9926782cedfdc7a.jpg",
+      "sha256": "c6e780bd594eafec6c0299f97cd0439414a9a2e26eaa3e93d8769a5f1e7f4047",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 3,
+        "Wheel": 1
+      },
+      "defect_count": 5,
+      "brightness": 85.7795,
+      "contrast": 77.3627
+    },
+    {
+      "name": "frame7607_jpg.rf.b7bc88b155bb293baed21b35d6893b65.jpg",
+      "sha256": "4b57bb1f4fc24e04d984be88c642912b456a5740a8460c279b386443cf9d6059",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 3,
+        "Wheel": 1
+      },
+      "defect_count": 5,
+      "brightness": 86.4854,
+      "contrast": 78.1631
+    },
+    {
+      "name": "frame7607_jpg.rf.d4db7a6d1f63bf060c54885ae28a075b.jpg",
+      "sha256": "74a0936b5765776170227eb0bea006166bb8685408e15968b7b7b73c7fe4ace3",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 3,
+        "Wheel": 1
+      },
+      "defect_count": 5,
+      "brightness": 84.8379,
+      "contrast": 72.6399
+    },
+    {
+      "name": "frame7604_jpg.rf.049247b95a7ea40e460d925726451fd0.jpg",
+      "sha256": "7db4b99e84c71d89cef8506566c36bf2e03f24795cb6c2ab4fe5864edaa9876b",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 78.0225,
+      "contrast": 64.6483
+    },
+    {
+      "name": "frame7604_jpg.rf.1e0299f36e36db0e1e9ad231fe18ecde.jpg",
+      "sha256": "0a81a24cc468768a8a759e64df1423d7d73cf73b4282c95436b71107504a9287",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 75.6506,
+      "contrast": 65.7975
+    },
+    {
+      "name": "frame7604_jpg.rf.2aabc824493337aa3c263c14a3efc3be.jpg",
+      "sha256": "29eb6204a0d30fbc182d405b94302d2db2720f1510667068a0831b76f3526f82",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 65.2336,
+      "contrast": 66.4838
+    },
+    {
+      "name": "frame7604_jpg.rf.37c9332473b4ab78e995afe21463b584.jpg",
+      "sha256": "6686948709f38476680b92fe0241748228225cdfe3dc79d8bdbf66424ca72d9a",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 60.9382,
+      "contrast": 67.8458
+    },
+    {
+      "name": "frame7604_jpg.rf.69a309f8fc5492c311c804da4f1e8e77.jpg",
+      "sha256": "7ca2a5b5611297ee3ffaa5cca7e279058e25ae813b99c09f0bc768c62dc79b8f",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 76.9243,
+      "contrast": 64.1458
+    },
+    {
+      "name": "frame7604_jpg.rf.6bbd13cec05d27e0b63df8494d8ed07c.jpg",
+      "sha256": "b18f58d76db72ebb4d8d9e1be8af741fd3e04aa64145370f60f9dafa3f672abe",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 74.8105,
+      "contrast": 65.8467
+    },
+    {
+      "name": "frame7604_jpg.rf.6c109a03fc530c82bde6e60b38763cd0.jpg",
+      "sha256": "29bee1cb74cb50d0a058395918a61511191a81d9d04209aa86aece8dafdfb75d",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 61.9834,
+      "contrast": 66.758
+    },
+    {
+      "name": "frame7604_jpg.rf.a2d117ead21839b8f5fa0631659ed874.jpg",
+      "sha256": "1f9cfb01d654693e9368eed6a55aa238519649478fee21bcdae5388f6f8c4ae7",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 70.4951,
+      "contrast": 65.2855
+    },
+    {
+      "name": "frame7604_jpg.rf.a840ecb4d02a6ee2127971033b9bbb50.jpg",
+      "sha256": "21d7dfe7b9c8bbf0ffbadf21aec5606138fe76d49dc1601a57cba61e27607fa4",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 69.4868,
+      "contrast": 65.4916
+    },
+    {
+      "name": "frame7605_jpg.rf.0e8ca866ee54dd9a1d13ff153e11149d.jpg",
+      "sha256": "a7ac6110aae970f0efb6c40f469bac76fd3e05a68479d3d2046375f16423bbe0",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 75.4651,
+      "contrast": 65.839
+    },
+    {
+      "name": "frame7605_jpg.rf.216464a4229f530677bdfa8dcfe5b577.jpg",
+      "sha256": "c3783454a97c0a0d113252f305867899506b0455e335f2f8dd70ab9823982bfb",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 67.9053,
+      "contrast": 66.719
+    },
+    {
+      "name": "frame7605_jpg.rf.2eda37ca7d1aacc270e9f438285da243.jpg",
+      "sha256": "e1986067ab6464bcb439add821b66a36cc12c32d6214efc77e54401ad8929664",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 76.1409,
+      "contrast": 67.0102
+    },
+    {
+      "name": "frame7605_jpg.rf.60208af5935dfbd729ed78cb5fdb0f38.jpg",
+      "sha256": "46c815250a9254e7f4333a715e73ae2cacf6505646b01e352ef0fe613d322165",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 73.0139,
+      "contrast": 66.5427
+    },
+    {
+      "name": "frame7605_jpg.rf.6ea37ced6cb1b795b6905d765cc8de91.jpg",
+      "sha256": "6e2dff2694f725b30912b3bea61d4af32a6d55d549aa1aeede2feb1b92b3b600",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 80.0933,
+      "contrast": 66.3798
+    },
+    {
+      "name": "frame7605_jpg.rf.795332f282c05311d834b84bba1f5656.jpg",
+      "sha256": "a1ed258808225851a9a8ad6114085e461e7b86c90b1d74bd562fa6417161e35b",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 75.1936,
+      "contrast": 66.6159
+    },
+    {
+      "name": "frame7605_jpg.rf.8f1fd288b6f95759e9c67d1faa651fc9.jpg",
+      "sha256": "cf1ef04c61921b8debc28b42d55b2ad6a8bab26e2d38d14002a0450ae89dd0b9",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 79.2935,
+      "contrast": 65.8626
+    },
+    {
+      "name": "frame7605_jpg.rf.d68f976296e288abeec4f9e78594b37e.jpg",
+      "sha256": "46ba7e3a888051ee6c124b0e8118c0e12289789a4bfa8b9d977ea08c71a2d2b5",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 78.8655,
+      "contrast": 65.8182
+    },
+    {
+      "name": "frame7605_jpg.rf.e31ceed613c3a1b80cc4f70ce4ba142c.jpg",
+      "sha256": "f03c0cf412a26a680ad9c3e5ef7bef9db1a62654bca4e874545710f444ec1e7a",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 71.7434,
+      "contrast": 68.1351
+    },
+    {
+      "name": "frame7608_jpg.rf.36dfd10df1a8107ef07aa66ab4dc0346.jpg",
+      "sha256": "d5789a72f92c919a942d876f7181ba14803c76c921ceefa14b788663da0d34de",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 93.3801,
+      "contrast": 78.0228
+    },
+    {
+      "name": "frame7608_jpg.rf.40edc5499d7c54529f1516d132a14581.jpg",
+      "sha256": "b07713f08bd17d10cdcab8248e6ba6cd26fba111d4f115239c7fd7749acac40b",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 86.2412,
+      "contrast": 73.5628
+    },
+    {
+      "name": "frame7608_jpg.rf.6b8d228a45f33f3c599d3b7418fbe694.jpg",
+      "sha256": "28b23a8f0ec7911512ee730716b89d1d66aaa39498ff62a79dc47d1609dce1ff",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 82.0647,
+      "contrast": 77.8141
+    },
+    {
+      "name": "frame7608_jpg.rf.735f8c02ca256828adca30d1f64b95f1.jpg",
+      "sha256": "0627f43b4e6cbdda0ef22504f09cf7c6c174e3c345a1ee636ed4980d57fda01a",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 87.9036,
+      "contrast": 74.6734
+    },
+    {
+      "name": "frame7608_jpg.rf.9cda3a0e6748c8b1a38ffddfd47ca7aa.jpg",
+      "sha256": "c032f35109fb3d3051ce76738f29dbe85e43738a1f4dcd94ab206b87f7191a45",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 88.4309,
+      "contrast": 73.385
+    },
+    {
+      "name": "frame7608_jpg.rf.a4abccc9476c6e490b1c25aaefbbf864.jpg",
+      "sha256": "bc2d654451b2377d2ee83cc2a6773f72a7e1b91b8d5f7bef7361679bf5fd6b13",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 88.8474,
+      "contrast": 73.5555
+    },
+    {
+      "name": "frame7608_jpg.rf.a691960711f50392e4b086199d0da38e.jpg",
+      "sha256": "b74e0a72f79fac7bffac5fc4e7976a9d2c78026e8d6ad8264932976e40a07b24",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 82.2109,
+      "contrast": 73.2214
+    },
+    {
+      "name": "frame7608_jpg.rf.a70afcd2555c94f86eb9d6376d7172ec.jpg",
+      "sha256": "08e313bc2d029b2404fd8c9c63015d14dc54e874968c123564b0404b4c10f116",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 89.3687,
+      "contrast": 78.5582
+    },
+    {
+      "name": "frame7608_jpg.rf.e46b1470502d377c8ecf18617a6f8154.jpg",
+      "sha256": "7350d252ed4cbb188f6e0b567309d9809425b75577fe5948abe2e7918eb89590",
+      "class_counts": {
+        "Cracks-Scratches": 0,
+        "Discoloration": 2,
+        "Shelling": 2,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 82.6172,
+      "contrast": 73.8654
+    },
+    {
+      "name": "frame9090_jpg.rf.19c3237d3c6bd9f46c257f6a19aa7c18.jpg",
+      "sha256": "37a4b065611919023f251c38edcc8dc68ebe644cce46bf2ebbc4d099aa0e849d",
+      "class_counts": {
+        "Cracks-Scratches": 3,
+        "Discoloration": 0,
+        "Shelling": 1,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 79.5439,
+      "contrast": 75.3667
+    },
+    {
+      "name": "frame9090_jpg.rf.36408d459dd33b15dc9438fbe912670f.jpg",
+      "sha256": "37fe5b2f52420c9dfde3ba9fb933bbb5acbd67ce30e1e50081ec5537df51f65f",
+      "class_counts": {
+        "Cracks-Scratches": 3,
+        "Discoloration": 0,
+        "Shelling": 1,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 76.4963,
+      "contrast": 76.9857
+    },
+    {
+      "name": "frame9090_jpg.rf.7a4462625c34e73d49cb42ff0f05f0a0.jpg",
+      "sha256": "326d8a94edcdc70a500b428918ada9c690460ec1e023d622c136f84b1aef0fdb",
+      "class_counts": {
+        "Cracks-Scratches": 3,
+        "Discoloration": 0,
+        "Shelling": 1,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 67.8564,
+      "contrast": 79.8067
+    },
+    {
+      "name": "frame9090_jpg.rf.86a1118ff1f8f4b3e0645e33c7bee2e4.jpg",
+      "sha256": "eb5a0a22878869425c793db94eadfb7a761fc6dab9943287877aa0b0eec7c3c2",
+      "class_counts": {
+        "Cracks-Scratches": 3,
+        "Discoloration": 0,
+        "Shelling": 1,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 82.6028,
+      "contrast": 77.9699
+    },
+    {
+      "name": "frame9090_jpg.rf.985605bd7a2b1b76adeaf032a76d17e5.jpg",
+      "sha256": "10bb05010ba764743e9688dca9c686ac7a0bde692aa072d2d8b2c6047906a5b4",
+      "class_counts": {
+        "Cracks-Scratches": 3,
+        "Discoloration": 0,
+        "Shelling": 1,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 83.3064,
+      "contrast": 76.947
+    },
+    {
+      "name": "frame9090_jpg.rf.bc3ae9b3eda0f19134ebee865a359206.jpg",
+      "sha256": "491415e4783d8a6ecc1ba1e43d3cb83f4d19f2692e93356ff4856e045bb2c485",
+      "class_counts": {
+        "Cracks-Scratches": 3,
+        "Discoloration": 0,
+        "Shelling": 1,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 69.3206,
+      "contrast": 80.0194
+    },
+    {
+      "name": "frame9090_jpg.rf.d4fdceff5a860091d3b4dc9d164deaa2.jpg",
+      "sha256": "08b29845e0d1794c5d058a882d30411d3097a896d3907a27ff574ba8482a3a5d",
+      "class_counts": {
+        "Cracks-Scratches": 3,
+        "Discoloration": 0,
+        "Shelling": 1,
+        "Wheel": 1
+      },
+      "defect_count": 4,
+      "brightness": 72.6594,
+      "contrast": 76.0941
+    }
+  ],
+  "class_totals": {
+    "Cracks-Scratches": 156,
+    "Discoloration": 203,
+    "Shelling": 184,
+    "Wheel": 100
+  },
+  "statistics": {
+    "brightness_mean": 68.1117,
+    "brightness_std": 11.7778,
+    "contrast_mean": 64.548,
+    "defect_boxes": 543,
+    "images_with_defects": 100
+  },
+  "image_list": "images.txt",
+  "tensor": {
+    "path": "artifacts/calibration/calibration_b/calibration_b_nhwc.uint8.npy",
+    "shape": [
+      100,
+      640,
+      640,
+      3
+    ],
+    "dtype": "uint8",
+    "layout": "NHWC",
+    "sha256": "56ea5573561ec239aeb98d7ea29e58e134d50ad5ff26e8f99c122487eaaa34e5",
+    "size_bytes": 122880128,
+    "preprocessing": {
+      "color_order": "RGB",
+      "resize": [
+        640,
+        640
+      ],
+      "scale": "applied by runtime",
+      "layout": "NHWC"
+    }
+  }
+}

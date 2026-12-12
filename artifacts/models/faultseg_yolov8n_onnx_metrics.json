@@ -1,0 +1,96 @@
+{
+  "provenance": "measured_desktop",
+  "created_at": "2026-12-12T06:46:54.565390+00:00",
+  "split": "test",
+  "runtime": "onnxruntime-cpu",
+  "classes": [
+    "Cracks-Scratches",
+    "Discoloration",
+    "Shelling",
+    "Wheel"
+  ],
+  "onnx": "D:\\Hackthon\\Atlas-Q\\artifacts\\models\\faultseg_yolov8n.onnx",
+  "onnx_sha256": "d9220c6b4cf2d5c32c2addb48ccde2c79909ac679cf121c665683ebddaf4b97c",
+  "results_dict": {
+    "metrics/precision(B)": 0.9746284326290615,
+    "metrics/recall(B)": 0.8507846307334029,
+    "metrics/mAP50(B)": 0.9086430382168652,
+    "metrics/mAP50-95(B)": 0.6574660002232108,
+    "fitness": 0.6574660002232108
+  },
+  "per_class": {
+    "Cracks-Scratches": {
+      "precision": 1.0,
+      "recall": 0.5523538922002089,
+      "ap50": 0.7259291146505953,
+      "ap50_95": 0.3868919500645716
+    },
+    "Discoloration": {
+      "precision": null,
+      "recall": null,
+      "ap50": null,
+      "ap50_95": null
+    },
+    "Shelling": {
+      "precision": 0.9649509678277123,
+      "recall": 1.0,
+      "ap50": 1.0,
+      "ap50_95": 0.6141089108910891
+    },
+    "Wheel": {
+      "precision": 0.9589343300594723,
+      "recall": 1.0,
+      "ap50": 1.0,
+      "ap50_95": 0.9713971397139716
+    }
+  },
+  "present_classes": [
+    "Cracks-Scratches",
+    "Shelling",
+    "Wheel"
+  ],
+  "speed_ms": {
+    "preprocess": 1.0279000004326615,
+    "inference": 47.57237777771984,
+    "loss": 0.0024333324593802295,
+    "postprocess": 1.1237888882331186
+  },
+  "confusion_matrix": [
+    [
+      6.0,
+      0.0,
+      0.0,
+      0.0,
+      92.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      13.0
+    ],
+    [
+      0.0,
+      0.0,
+      8.0,
+      0.0,
+      28.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      9.0,
+      5.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "fitness": 0.6574660002232108
+}

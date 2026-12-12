@@ -1,0 +1,48 @@
+experiment:
+  name: faultseg_yolov8n_bf16_preview
+  status: prepared
+  provenance: unavailable
+  note: BF16 preview configuration only. Confirm compiler support after the SiMa audit.
+model:
+  onnx: artifacts/models/faultseg_yolov8n.onnx
+  sha256: d9220c6b4cf2d5c32c2addb48ccde2c79909ac679cf121c665683ebddaf4b97c
+  size_bytes: 12749266
+  input:
+    shape:
+    - 1
+    - 3
+    - 640
+    - 640
+    layout: NCHW
+    dtype: float32
+    color_order: RGB
+    normalization: 0..1
+  output:
+    shape:
+    - 1
+    - 8
+    - 8400
+    layout: NCHW
+  opset: 17
+dataset:
+  name: faultseg
+  version: roboflow-v3-txt
+  task: detect
+  classes:
+  - Cracks-Scratches
+  - Discoloration
+  - Shelling
+  - Wheel
+baseline:
+  runtime: PyTorch CUDA / ONNX Runtime CPU
+  provenance: measured_desktop
+  split: test
+  mAP50: 0.9179148684099179
+  mAP50_95: 0.6608392382120615
+precision: bf16
+calibration: null
+calibration_path: null
+target:
+  platform: SiMa.ai Modalix
+  compiler: Palette SDK (version to be confirmed by audit)
+  artifact: MPK tarball

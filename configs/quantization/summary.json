@@ -1,0 +1,44 @@
+{
+  "source": "data/faultseg/detection/train/images",
+  "dataset_size": 803,
+  "size": 100,
+  "seed": 42,
+  "imgsz": 640,
+  "dtype": "uint8",
+  "sets": {
+    "calibration_a": {
+      "method": "deterministic random stratified by defect presence",
+      "images": 100,
+      "defect_boxes": 218,
+      "images_with_defects": 84,
+      "selection_sha256": "35081aa0d2c02350fd7ba64a8236b6adfb722844ee1cc70ceadc4a7661e0bc58",
+      "tensor_sha256": "1f784da5db3feda954d3bf72dba328775a6a31806f95a63172993375c5ad401a",
+      "quantization_config": "configs/quantization/faultseg_yolov8n_int8_a.yaml"
+    },
+    "calibration_b": {
+      "method": "defect-heavy weighted by Cracks, Discoloration, and Shelling boxes",
+      "images": 100,
+      "defect_boxes": 543,
+      "images_with_defects": 100,
+      "selection_sha256": "c89ea95894d8ed0f3fb76c031e3ac768d3cdd67e9507ea9c6741ad0739938ccf",
+      "tensor_sha256": "56ea5573561ec239aeb98d7ea29e58e134d50ad5ff26e8f99c122487eaaa34e5",
+      "quantization_config": "configs/quantization/faultseg_yolov8n_int8_b.yaml"
+    },
+    "calibration_c": {
+      "method": "brightness/contrast stratified domain-shift sample",
+      "images": 100,
+      "defect_boxes": 198,
+      "images_with_defects": 90,
+      "selection_sha256": "274b4aa78f529d5bd6ea6d13798a763792c6d53686f4763fcc7995d439e93bca",
+      "tensor_sha256": "bbd7283a92d0d98152cb1edb64afab95c605a8151793557e4ac72e2b7a2a3727",
+      "quantization_config": "configs/quantization/faultseg_yolov8n_int8_c.yaml"
+    }
+  },
+  "configs": {
+    "faultseg_yolov8n_int8_a.yaml": "0a0c3c8964b3be2a2bfa0568019dc538fbd11206904f20a0dc563aa2dbbbd00a",
+    "faultseg_yolov8n_int8_b.yaml": "fbd271d13806f2ba548170c4d75af9e0eb828808ac9b5c56084df5ff8e9dfe07",
+    "faultseg_yolov8n_int8_c.yaml": "5440108a85ce2a663b7af4ffbcce8adb312ccf7cc9bc221674d3acc0cf91c6c7",
+    "faultseg_yolov8n_bf16_preview.yaml": "09c46a12d1df8a53d7dd8a132be85315b3e2b89022a0ff0203b9aa704eea8184"
+  },
+  "onnx_sha256": "d9220c6b4cf2d5c32c2addb48ccde2c79909ac679cf121c665683ebddaf4b97c"
+}

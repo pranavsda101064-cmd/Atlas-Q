@@ -1,0 +1,77 @@
+experiment:
+  name: faultseg_yolov8n_int8_c
+  status: prepared
+  provenance: unavailable
+  note: Configuration only. No SiMa compile or benchmark has been run.
+model:
+  onnx: artifacts/models/faultseg_yolov8n.onnx
+  sha256: d9220c6b4cf2d5c32c2addb48ccde2c79909ac679cf121c665683ebddaf4b97c
+  size_bytes: 12749266
+  input:
+    shape:
+    - 1
+    - 3
+    - 640
+    - 640
+    layout: NCHW
+    dtype: float32
+    color_order: RGB
+    normalization: 0..1
+  output:
+    shape:
+    - 1
+    - 8
+    - 8400
+    layout: NCHW
+  opset: 17
+dataset:
+  name: faultseg
+  version: roboflow-v3-txt
+  task: detect
+  classes:
+  - Cracks-Scratches
+  - Discoloration
+  - Shelling
+  - Wheel
+baseline:
+  runtime: PyTorch CUDA / ONNX Runtime CPU
+  provenance: measured_desktop
+  split: test
+  mAP50: 0.9179148684099179
+  mAP50_95: 0.6608392382120615
+precision: int8
+calibration:
+  set: calibration_c
+  method: brightness/contrast stratified domain-shift sample
+  manifest: artifacts/calibration/calibration_c/manifest.json
+  manifest_sha256: 5cad526be758b8dddbd719ff32890ccbdeebc0ad85878362693820af7420c324
+  image_list: images.txt
+  image_count: 100
+  selection_sha256: 274b4aa78f529d5bd6ea6d13798a763792c6d53686f4763fcc7995d439e93bca
+  tensor:
+    path: artifacts/calibration/calibration_c/calibration_c_nhwc.uint8.npy
+    shape:
+    - 100
+    - 640
+    - 640
+    - 3
+    dtype: uint8
+    layout: NHWC
+    sha256: bbd7283a92d0d98152cb1edb64afab95c605a8151793557e4ac72e2b7a2a3727
+    size_bytes: 122880128
+    preprocessing:
+      color_order: RGB
+      resize:
+      - 640
+      - 640
+      scale: applied by runtime
+      layout: NHWC
+  layout: NHWC
+  quantization_method: mse
+  notes: ATLAS-Q request manifest. Field names may need translation to the installed
+    Palette compiler schema after the SiMa audit.
+calibration_path: artifacts/calibration/calibration_c
+target:
+  platform: SiMa.ai Modalix
+  compiler: Palette SDK (version to be confirmed by audit)
+  artifact: MPK tarball
